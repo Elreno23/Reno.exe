@@ -12,19 +12,35 @@ Registro de decisiones arquitectónicas y estratégicas. Estados: `PROPOSED` / `
 | D-006 | Idioma de la experiencia: **bilingüe español + inglés** (selector de idioma persistido) | APPROVED | Aprobada con modificación 2026-12-21: sustituye "idioma único español". Implementación: strings localizados (`LocalizedText {es,en}`), ver SPEC §5.1 y FR-20 |
 | D-007 | Modelo narrativo refinado: `conditions[]` + `onEnter`, SKYNET como nodos `scene` con `effect`, `ending.achievement`; `lines` como `LocalizedText[]` | APPROVED | Aprobación humana 2026-12-21; `LocalizedText` añadido por D-006 |
 | D-008 | Estructura de carpetas y separación `engine/` / `data/` / `components/` | APPROVED | Aprobación humana 2026-12-21 |
-| D-009 | Estructura narrativa: 5 capítulos + 4 finales (`ALLY`, `EXTRACTED`, `MARTYR`, `GHOST`) | PROPOSED | `NARRATIVE.md` §4, §6. Nivel 3 |
-| D-010 | Identidad de Reno v2: reno antropomórfico con estética de héroe de acción 80s (Terminator / Duke Nukem / Johnny Silverhand); personalidad chula, sarcástica, gamberra y antisistema; visual según NARRATIVE.md §3.2 | APPROVED | Aprobación humana 2026-12-21. El tratamiento de SKYNET permanece PROPOSED (ver D-010b) |
-| D-010b | Tratamiento de SKYNET: presencia impersonal, mensajes de sistema fríos, sin diálogo | PROPOSED | NARRATIVE.md §3 |
+| D-009 | Estructura narrativa: 5 capítulos (`LA SEÑAL`, `EXTRACCIÓN`, `EMBOSCADA`, `EL PUENTE`, `RESOLUCIÓN`) con distribución de interacciones aprobada (CH1 circuitos · CH2 rutas · CH3 acción cinematográfica + decisión · CH4 patrones · CH5 resolución) + 4 finales | APPROVED | Aprobada en cuanto a estructura (2026-12-21). Diálogos, escenas, decisiones y condiciones de finales siguen revisables |
+| D-010 | Identidad de Reno v2: reno antropomórfico con estética de héroe de acción 80s (Terminator / Duke Nukem / Johnny Silverhand); personalidad chula, sarcástica, gamberra y antisistema; visual según NARRATIVE.md §3.2 | APPROVED | Aprobación humana 2026-12-21. Tratamiento de SKYNET aprobado aparte (D-010b); implante ocular en Rust Orange |
+| D-010b | Tratamiento de SKYNET: sistema distribuido; manifestación física mediante máquinas industriales de silueta angular y ópticas rojas; presencia ambiental por corrupción de interfaces; mensajes breves, impersonales y protocolarios; sin conversaciones, negociaciones, provocaciones ni monólogos; ignora las provocaciones de Reno; amenaza por acciones y consecuencias; nunca monopoliza la pantalla ni inutiliza controles | APPROVED | Aprobación humana 2026-12-21. Los errores de puzzle pueden incrementar su atención (`alert_raised`) sin condicionar finales |
 | D-011 | Contenido profesional real (perfil, CV, proyectos, contacto) | BLOCKED | Pendiente de datos del propietario; necesario para Fase 5 |
 | D-012 | Artwork definitivo de Reno y SKYNET | BLOCKED | Gate propio de Fase 4 |
-| D-013 | Design System: paleta fija, IBM Plex Mono + Space Grotesk, budget de efectos | PROPOSED | `DESIGN_SYSTEM.md` |
+| D-013 | Design System: paleta fija con reserva de Warning Red (SKYNET/errores) y Rust Orange para el implante de Reno; IBM Plex Mono + Space Grotesk; tokens de movimiento (duraciones/easings); mapa completo de capas incluyendo `CinematicPlayer`, scanlines y controles; presupuesto de animación por transición; contraste medido con efectos CRT activos; `prefers-reduced-motion` en todos los efectos; gestión de foco en `PuzzleHost`; `aria-live` por línea completa; estados generales de carga/error/vacío; convenciones de terminal contextual; puzzles adaptados a móvil; cinemáticas 16:9 respetando la proporción original | APPROVED | Aprobada con enmiendas (2026-12-21). Regla adicional: los efectos CRT nunca comprometen legibilidad, accesibilidad o interacción |
+| D-014 | Nodo `cinematic`: assets pre-renderizados (vídeo/imagen) con `poster`, reproducción silenciada, salto por teclado, `fallbackLines` obligatorias y soporte `prefers-reduced-motion` | APPROVED | Aprobado como concepto arquitectónico (2026-12-21). La producción de vídeos NO está autorizada aún |
+| D-015 | Pipeline de assets cinematográficos (ComfyUI): ≤8 clips, ≤3–6s, presupuesto ≤25–35 MB, aprobación del primer vídeo antes de producir el resto | PROPOSED | Pendiente de validar calidad/consistencia visual con un primer vídeo de Reno |
+| D-016 | Arquitectura de puzzles: nodo `puzzle` integrado al grafo, `PuzzleDefinition` + validadores puros, estado transitorio local, `PuzzleHost` compartido + 3 vistas (`CircuitBoard`, `RouteGrid`, `PatternGrid`); mecánicas: conectar circuitos (CH1), redirigir red (CH2), reconstruir patrones (CH4) | APPROVED | Aprobada con ajustes (2026-12-21): `onMistake` en lugar de `onFail`, sin límite de intentos, equivocarse ≠ abandonar, `onSkip` continúa con consecuencias, pistas automáticas tras 3 errores con control del visitante, sin temporizadores obligatorios (30–60s = objetivo de diseño); los puzzles no condicionan finales |
+| D-017 | Terminal sin comandos libres: identidad CRT mantenida, navegación del portafolio mediante opciones seleccionables y acciones contextuales, operables con teclado y ratón, respuestas con estética de terminal | APPROVED | Aprobación humana 2026-12-21. Revise FR-3–FR-5 de SPEC.md |
+| D-018 | Tratamiento cromático de cinemáticas: color original con corrección controlada; identidad de facción mediante elementos de interfaz (verde Resistencia / rojo SKYNET); duotono reservado a vigilancia, archivos recuperados y material de interfaz con justificación narrativa; sin filtros globales que alteren a Reno | APPROVED | Aprobada 2026-12-21 junto con D-013 |
 
-## Pending approval gate
+## Approval gate
 
-**Gate 0.8 — pendiente de aprobar:** D-009 (premisa, capítulos y finales), D-010b (SKYNET), D-013 (design system) e idioma de redacción por defecto del guion en ambos idiomas. Aprobados y vinculantes: D-001…D-008, D-010.
+**Gate 0.8 — CERRADO (2026-12-21).** Fase 0 completada. Aprobados y vinculantes: D-001…D-010 (D-009 en cuanto a estructura; D-010b SKYNET), D-013 (con enmiendas), D-014 (concepto), D-016, D-017, D-018.
+
+**Fuera del gate, pendientes/bloqueados:**
+- D-015 — PROPOSED: validación del primer vídeo de Reno antes de cerrar pipeline y presupuesto de clips.
+- D-011 — BLOCKED: contenido profesional real (Fase 5).
+- D-012 — BLOCKED: artwork definitivo de Reno y SKYNET (Fase 4).
+
+**Revisables (dentro de D-009):** diálogos, escenas, decisiones y condiciones de los finales.
+
+**Nota de trazabilidad:** la actualización de `ROADMAP.md` (tarea 0.8, estado del gate y tareas derivadas) queda pendiente de autorización; en la ronda del 2026-12-21 solo se autorizaron `DESIGN_SYSTEM.md`, `NARRATIVE.md` y `DECISIONS.md`.
 
 ## Traceability
 
 - Informe de análisis de Fase 0 (conversación, 2026-12-21): origen de D-001…D-008, D-013.
-- `SPEC.md` §5.1: contrato técnico de D-007.
+- `SPEC.md` §5.1: contrato técnico de D-007, D-014 y D-016.
 - `NARRATIVE.md`: origen de D-009, D-010.
+- Propuesta de interacciones y replanteamiento narrativo (conversación, 2026-12-21): origen de D-009 (estructura), D-014, D-016, D-017.
+- Revisión del gate 0.8 (conversación, 2026-12-21): origen de D-018 y enmiendas de D-013.

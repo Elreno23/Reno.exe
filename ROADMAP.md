@@ -4,7 +4,7 @@
 
 **Project:** RENO.EXE — THE LAST DEVELOPER
 
-**Current status:** PHASE 0 COMPLETE — AWAITING APPROVAL GATE (0.8)
+**Current status:** PHASE 0 COMPLETE — GATE 0.8 CLOSED (2026-12-21); PHASE 1 READY
 
 **Target:** Functional and visually polished MVP.
 
@@ -16,7 +16,7 @@
 
 # PHASE 0 — PROJECT DEFINITION
 
-**Status:** AWAITING HUMAN APPROVAL (gate 0.8)
+**Status:** COMPLETE — GATE 0.8 CLOSED (2026-12-21)
 
 The objective is to establish the technical, visual and functional foundations before implementation.
 
@@ -29,17 +29,17 @@ The objective is to establish the technical, visual and functional foundations b
 - [x] 0.5 Define the visual design system. *(DESIGN_SYSTEM.md; D-013)*
 - [x] 0.6 Define the initial narrative structure. *(NARRATIVE.md; D-009, D-010)*
 - [x] 0.7 Identify technical risks and dependencies. *(Informe §10)*
-- [ ] 0.8 Present the complete proposal for human approval. *(DECISIONS.md gate — BLOQUEA la Fase 1)*
+- [x] 0.8 Present the complete proposal for human approval. *(Gate 0.8 cerrado 2026-12-21; ver DECISIONS.md)*
 
-**Approval gate:** No application implementation before the architecture, visual direction and initial narrative structure are approved.
+**Approval gate:** CLOSED (2026-12-21). Implementation authorized from Phase 1 onward.
 
-**Pending human approvals:** D-001…D-010 y D-013 (ver DECISIONS.md); D-011 (contenido profesional real) y D-012 (artwork definitivo) permanecen BLOCKED para fases posteriores.
+**Approval status:** Aprobados y vinculantes: D-001…D-010 (incl. D-010b SKYNET), D-009 (estructura), D-013 (con enmiendas), D-014 (concepto), D-016, D-017, D-018. D-015 permanece PROPOSED (validación del primer vídeo de Reno). Bloqueados: D-011 (contenido profesional real), D-012 (artwork definitivo). Ver DECISIONS.md.
 
 ---
 
 # PHASE 1 — PROJECT FOUNDATION
 
-**Status:** PENDING
+**Status:** PENDING — READY TO START (gate 0.8 closed)
 
 ### Tasks
 
@@ -66,9 +66,11 @@ The objective is to establish the technical, visual and functional foundations b
 - [ ] 2.3 Implement terminal typography and visual effects.
 - [ ] 2.4 Build the character information panel.
 - [ ] 2.5 Implement connection and surveillance indicators.
-- [ ] 2.6 Implement the bottom command interface.
+- [ ] 2.6 Implement the contextual action interface (terminal without free commands — D-017).
 - [ ] 2.7 Adapt the interface to mobile devices.
 - [ ] 2.8 Validate visual consistency.
+- [ ] 2.9 Build the shared `PuzzleHost` and the three puzzle views (`CircuitBoard`, `RouteGrid`, `PatternGrid`) — D-016.
+- [ ] 2.10 Build the `CinematicPlayer` (muted playback, poster, skip, fallback) — D-014.
 
 **Expected result:** A complete visual interface using provisional character artwork.
 
@@ -88,6 +90,9 @@ The objective is to establish the technical, visual and functional foundations b
 - [ ] 3.6 Implement conditional narrative transitions.
 - [ ] 3.7 Implement multiple endings.
 - [ ] 3.8 Test narrative consistency and state transitions.
+- [ ] 3.9 Define the shared puzzle contract (`PuzzleDefinition`) and pure validators for the three mechanics (circuit, route, pattern) — D-016.
+- [ ] 3.10 Implement `puzzle` nodes with `onMistake` / `onSkip` transitions and contextual hints (auto-suggested after 3 mistakes, visitor keeps control).
+- [ ] 3.11 Implement `cinematic` nodes with mandatory fallback text and reduced-motion support — D-014.
 
 **Expected result:** A functional branching narrative independent of the visual components.
 
@@ -105,6 +110,7 @@ The objective is to establish the technical, visual and functional foundations b
 - [ ] 4.4 Implement SKYNET interventions.
 - [ ] 4.5 Implement visual changes during character interactions.
 - [ ] 4.6 Validate character consistency.
+- [ ] 4.7 Produce and validate the first Reno cinematic clip (D-015 gate before any further asset production).
 
 **Approval gate:** Definitive character artwork and important personality decisions require human approval.
 
@@ -137,8 +143,8 @@ The objective is to establish the technical, visual and functional foundations b
 
 ### Tasks
 
-- [ ] 6.1 Implement navigation commands.
-- [ ] 6.2 Implement help and command discovery.
+- [ ] 6.1 Implement contextual navigation actions (selectable terminal options — D-017).
+- [ ] 6.2 Implement contextual help and interaction onboarding (puzzles included).
 - [ ] 6.3 Implement navigation between portfolio sections.
 - [ ] 6.4 Implement narrative continuation and progress recovery.
 - [ ] 6.5 Validate keyboard navigation.
@@ -163,6 +169,8 @@ The objective is to establish the technical, visual and functional foundations b
 - [ ] 7.6 Check accessibility and usability.
 - [ ] 7.7 Fix identified defects.
 - [ ] 7.8 Perform a final technical review.
+- [ ] 7.9 Verify puzzle paths: success, mistake, skip — no dead ends (D-016).
+- [ ] 7.10 Verify cinematic fallbacks and reduced-motion behaviour (D-014).
 
 **Expected result:** A stable and functional MVP.
 
@@ -210,8 +218,8 @@ The objective is to establish the technical, visual and functional foundations b
 
 ## CURRENT EXECUTION RULE
 
-The project is currently at the PHASE 0 approval gate.
+The project is in PHASE 1 (PROJECT FOUNDATION), authorized to start.
 
-All Phase 0 documentation has been produced (SPEC.md, DESIGN_SYSTEM.md, NARRATIVE.md, DECISIONS.md).
+Approved and binding: D-001…D-010 (incl. D-010b), D-009 (structure level), D-013 (with amendments), D-014 (concept), D-016, D-017, D-018 (see DECISIONS.md).
 
-No implementation is authorized until the approval gate 0.8 is completed (DECISIONS.md D-001…D-010, D-013).
+Remaining gates: D-015 (PROPOSED — media asset production and clip budget), D-011 (BLOCKED — professional content for Phase 5), D-012 (BLOCKED — definitive artwork for Phase 4).
