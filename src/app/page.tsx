@@ -6,6 +6,7 @@ import { Terminal } from '@/components/terminal/Terminal';
 import { EmptyState } from '@/components/ui/EmptyState';
 import type { Language, LocalizedText } from '@/types/content';
 import type {
+  ActionViewModel,
   CharacterViewModel,
   HqStatusViewModel,
   TerminalLineViewModel,
@@ -28,6 +29,25 @@ const ENVIRONMENT_PLACEHOLDER: LocalizedText = {
   es: 'Entorno del cuartel general.',
   en: 'Headquarters environment.',
 };
+
+const PROVISIONAL_ACTIONS: ActionViewModel[] = [
+  {
+    id: 'sample-profile',
+    label: { es: 'Ver perfil', en: 'View profile' },
+    variant: 'primary',
+  },
+  {
+    id: 'sample-projects',
+    label: { es: 'Proyectos', en: 'Projects' },
+    variant: 'secondary',
+  },
+  {
+    id: 'sample-continue',
+    label: { es: 'Continuar ▸', en: 'Continue ▸' },
+    variant: 'secondary',
+    disabled: true,
+  },
+];
 
 const PROVISIONAL_STATUS: HqStatusViewModel = {
   connection: {
@@ -75,7 +95,13 @@ export default function HomePage() {
     >
       <HQEnvironment
         language={LANGUAGE}
-        terminal={<Terminal lines={SAMPLE_LINES} language={LANGUAGE} />}
+        terminal={
+          <Terminal
+            lines={SAMPLE_LINES}
+            actions={PROVISIONAL_ACTIONS}
+            language={LANGUAGE}
+          />
+        }
         character={
           <CharacterPanel
             character={RENO}

@@ -37,6 +37,11 @@
 }
 
 @media (max-width: 879.98px) {
+  .output {
+    min-height: 200px;
+    padding: var(--space-3);
+  }
+
   .line {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;

@@ -23,6 +23,24 @@ export type CharacterViewModel = {
   role: LocalizedText;
 };
 
+export type ActionVariant = 'primary' | 'secondary';
+
+export type ActionViewModel = {
+  id: string;
+  label: LocalizedText;
+  variant: ActionVariant;
+  disabled?: boolean;
+  loading?: boolean;
+};
+
+export type PuzzleCellState = 'idle' | 'active' | 'connected' | 'blocked' | 'error';
+
+export type PuzzleCellViewModel = {
+  id: string;
+  label?: LocalizedText;
+  state: PuzzleCellState;
+};
+
 export type Speaker = 'reno' | 'skynet' | 'system';
 
 export type TerminalLineViewModel = {

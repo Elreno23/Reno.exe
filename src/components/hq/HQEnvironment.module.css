@@ -4,7 +4,7 @@
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: var(--space-4);
+  padding: var(--space-2);
 }
 
 .hq {
@@ -14,8 +14,8 @@
   min-width: 0;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    'terminal'
     'character'
+    'terminal'
     'environment';
 }
 
@@ -45,6 +45,16 @@
   grid-area: environment;
   border-color: color-mix(in srgb, var(--color-steel) 22%, transparent);
   background-color: transparent;
+}
+
+@media (max-width: 879.98px) {
+  .zone {
+    padding: var(--space-3);
+  }
+
+  .terminal {
+    padding: 0;
+  }
 }
 
 @media (min-width: 880px) {

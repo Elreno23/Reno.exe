@@ -16,7 +16,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   line-height: var(--leading-tight);
   text-transform: uppercase;
   color: color-mix(in srgb, var(--color-phosphor) 70%, transparent);
@@ -63,7 +63,7 @@
   }
 
   .header {
-    padding-bottom: var(--space-1);
+    display: none;
   }
 
   .body {
@@ -74,5 +74,9 @@
   .portrait {
     width: 72px;
     flex-shrink: 0;
+  }
+
+  .name {
+    font-size: var(--text-md);
   }
 }

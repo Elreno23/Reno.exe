@@ -20,8 +20,14 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   line-height: var(--leading-tight);
   text-transform: uppercase;
   color: var(--color-terminal);
+}
+
+@media (max-width: 879.98px) {
+  .header {
+    padding: var(--space-2) var(--space-3);
+  }
 }

@@ -1,0 +1,96 @@
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--color-steel) 40%, transparent);
+  background-color: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.08em;
+  line-height: var(--leading-tight);
+  text-align: center;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-phosphor) 70%, transparent);
+}
+
+.icon {
+  flex-shrink: 0;
+  fill: currentColor;
+  color: var(--color-steel);
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.stateTag {
+  display: none;
+  font-weight: 700;
+  color: var(--color-rust);
+}
+
+.cell[data-state='active'] {
+  border-color: var(--color-terminal);
+  animation: cellPulse 1.2s var(--ease-standard) infinite;
+}
+
+.cell[data-state='active'] .icon {
+  color: var(--color-terminal);
+}
+
+.cell[data-state='connected'] {
+  border-color: var(--color-terminal);
+  background-color: color-mix(in srgb, var(--color-terminal) 12%, transparent);
+}
+
+.cell[data-state='connected'] .icon {
+  color: var(--color-terminal);
+}
+
+.cell[data-state='blocked'] {
+  border-color: var(--color-danger);
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-danger) 10%, transparent) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+.cell[data-state='blocked'] .icon {
+  color: var(--color-danger);
+}
+
+.cell[data-state='error'] {
+  border-color: var(--color-rust);
+}
+
+.cell[data-state='error'] .icon {
+  color: var(--color-rust);
+}
+
+.cell[data-state='error'] .stateTag {
+  display: block;
+}
+
+@keyframes cellPulse {
+  0%,
+  100% {
+    background-color: color-mix(in srgb, var(--color-terminal) 4%, transparent);
+  }
+
+  50% {
+    background-color: color-mix(in srgb, var(--color-terminal) 10%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell[data-state='active'] {
+    animation: none;
+  }
+}

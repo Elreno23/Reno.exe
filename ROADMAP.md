@@ -4,7 +4,7 @@
 
 **Project:** RENO.EXE — THE LAST DEVELOPER
 
-**Current status:** PHASE 1 COMPLETE (VERIFIED 2026-12-21); PHASE 2 IN PROGRESS (Bloque A: A0–A4 implementado y verificado)
+**Current status:** PHASE 2 COMPLETE (A0–A10 implementados y verificados 2026-12-22; QA visual en navegador y contraste AA con CRT → Fase 7); PHASE 3 PENDING
 
 **Target:** Functional and visually polished MVP.
 
@@ -57,26 +57,31 @@ The objective is to establish the technical, visual and functional foundations b
 
 # PHASE 2 — VISUAL INTERFACE
 
-**Status:** IN PROGRESS
+**Status:** COMPLETE — IMPLEMENTED (2026-12-22; QA visual en navegador y contraste AA con CRT activos diferidos a Fase 7)
 
 **Progress (2026-12-21):**
 - Bloque A implementado y verificado (`lint`, `typecheck`, `build`): contrato UI (`src/types/ui.ts`), HQ shell responsive con 3 zonas, terminal + `OutputLog` con typewriter accesible, panel de personaje e indicador provisional de artwork, hooks de reduced-motion/typewriter, `CrtOverlay`.
 - Auditoría visual read-only aplicada: jerarquía de superficies (terminal protagonista), salida apilada en móvil, outline h1/h2/h3, `tabIndex` en el log, etiquetas/aria-label bilingües en componentes existentes, `--color-surface` a +2%, CRT sin flicker continuo, `EmptyState` (`SYSTEM >`), Space Grotesk en marca y nombre.
 - A5 implementado y verificado: `StatusIndicators` en cabecera (forma + etiqueta + valor, tonos, fila comprimida en móvil) alimentado por `HqStatusViewModel`; `PROVISIONAL_STATUS` en `page.tsx` hasta el cableado con el motor (Fase 3, FR-2).
-- Pendiente: selector/estado global de idioma (sin tarea asignada; FR-20/FR-21), 2.6–2.10. Cambios de Fase 2 aún sin commit.
+- A6 (2.6) implementado y verificado: `ActionList` (acciones primarias `>` y secundarias `[ ]`, hover/focus invertido, disabled con candado y `aria-disabled`, loading con `aria-busy`, `role="group"`, táctiles ≥44px en móvil) integrado en `Terminal`; `PROVISIONAL_ACTIONS` en `page.tsx`. Pendiente cablear `onSelect` con navegación/estado en 6.1 y Fase 3.
+- A7 (2.7) implementado y verificado: móvil según `DESIGN_SYSTEM §7` — panel de personaje compacto encima de la terminal (grid areas), cabecera de panel oculta en móvil con `aria-label` de sección, marca/nombre reducidos un paso, padding de frame/zonas/terminal/output/acciones más estrecho, `min-height` del log 200px, acciones apiladas a ancho completo (≥44px), `overflow-wrap` en etiquetas.
+- A8 (2.8, validación de consistencia) ejecutada a nivel de código/SSR: solo tokens de color/tipografía/espaciado (sin hex sueltos fuera de `tokens.css`), Steel restringido a ≥14px/bordes/gráfico, Warning Red solo SKYNET/errores, Rust solo warning, tracking de rótulos unificado a 0.08em, footer con `color-mix` 70% (sin `opacity`), capas/z-index/reduced-motion correctos, todo texto visible localizado. QA visual en navegador real queda para Fase 7.
+- A9 (2.9) implementado y verificado: `PuzzleHost` compartido (título, instrucciones, tablero, feedback `role="status"`, pista colapsable accesible con sugerencia visual, acciones vía `ActionList`) y vistas `CircuitBoard` / `RouteGrid` / `PatternGrid` sobre `PuzzleCell` con estados `idle/active/connected/blocked/error` (color + forma + texto, pulso desactivado con reduced-motion, táctiles 44px). Verificado con ruta de preview temporal prerenderizada y eliminada. Lógica `PuzzleDefinition`, `onMistake`/`onSkip`, hints tras 3 errores y focus trap quedan para 3.9/3.10 (D-016).
+- A10 (2.10) implementado y verificado: `CinematicPlayer` — vídeo silenciado con `preload="none"` + `playsInline`, `poster` obligatorio, letterbox 16:9 `object-fit: contain`, caption con scrim, `BUFFERING FEED…` con `role="status"`, fallback (`fallbackLines` vía `OutputLog` + poster) en error de asset, y con `prefers-reduced-motion` poster + fallback sin reproducción; `[SKIP ▸]` aparece tras 1.5s y es operable por teclado. Verificado con ruta de preview temporal prerenderizada y eliminada (muted/preload/poster/caption confirmados en HTML). Cableado con nodos `cinematic` del motor en 3.11.
+- Pendiente: selector/estado global de idioma (FR-20/FR-21; aún sin tarea asignada). QA visual en navegador real y contraste con CRT activos → Fase 7.
 
 ### Tasks
 
-- [ ] 2.1 Build the Resistance HQ main environment.
-- [ ] 2.2 Implement the main terminal interface.
-- [ ] 2.3 Implement terminal typography and visual effects.
-- [ ] 2.4 Build the character information panel.
-- [ ] 2.5 Implement connection and surveillance indicators.
-- [ ] 2.6 Implement the contextual action interface (terminal without free commands — D-017).
-- [ ] 2.7 Adapt the interface to mobile devices.
-- [ ] 2.8 Validate visual consistency.
-- [ ] 2.9 Build the shared `PuzzleHost` and the three puzzle views (`CircuitBoard`, `RouteGrid`, `PatternGrid`) — D-016.
-- [ ] 2.10 Build the `CinematicPlayer` (muted playback, poster, skip, fallback) — D-014.
+- [x] 2.1 Build the Resistance HQ main environment. *(A1: `HQEnvironment` 3 zonas; contenido provisional hasta Fase 5)*
+- [x] 2.2 Implement the main terminal interface. *(A2: `Terminal` + `OutputLog`)*
+- [x] 2.3 Implement terminal typography and visual effects. *(A3: typewriter accesible + `CrtOverlay`)*
+- [x] 2.4 Build the character information panel. *(A4: `CharacterPanel` + portrait provisional, D-012)*
+- [x] 2.5 Implement connection and surveillance indicators. *(A5: `StatusIndicators`; datos del motor en Fase 3, FR-2)*
+- [x] 2.6 Implement the contextual action interface (terminal without free commands — D-017). *(A6: `ActionList`; `onSelect` en 6.1)*
+- [x] 2.7 Adapt the interface to mobile devices. *(A7: §7 — panel compacto sobre terminal, táctiles ≥44px)*
+- [x] 2.8 Validate visual consistency. *(A8: código/SSR; QA navegador → Fase 7)*
+- [x] 2.9 Build the shared `PuzzleHost` and the three puzzle views (`CircuitBoard`, `RouteGrid`, `PatternGrid`) — D-016. *(A9; lógica en 3.9/3.10)*
+- [x] 2.10 Build the `CinematicPlayer` (muted playback, poster, skip, fallback) — D-014. *(A10; cableado en 3.11)*
 
 **Expected result:** A complete visual interface using provisional character artwork.
 
