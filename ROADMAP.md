@@ -4,7 +4,7 @@
 
 **Project:** RENO.EXE — THE LAST DEVELOPER
 
-**Current status:** PHASE 0 COMPLETE — GATE 0.8 CLOSED (2026-12-21); PHASE 1 READY
+**Current status:** PHASE 1 COMPLETE (VERIFIED 2026-12-21); PHASE 2 READY
 
 **Target:** Functional and visually polished MVP.
 
@@ -39,19 +39,19 @@ The objective is to establish the technical, visual and functional foundations b
 
 # PHASE 1 — PROJECT FOUNDATION
 
-**Status:** PENDING — READY TO START (gate 0.8 closed)
+**Status:** COMPLETE — VERIFIED (2026-12-21)
 
 ### Tasks
 
-- [ ] 1.1 Initialize the Next.js application.
-- [ ] 1.2 Configure TypeScript.
-- [ ] 1.3 Configure styling and global fonts.
-- [ ] 1.4 Establish the approved folder structure.
-- [ ] 1.5 Configure linting and basic validation.
-- [ ] 1.6 Establish reusable application layouts.
-- [ ] 1.7 Verify the initial production build.
+- [x] 1.1 Initialize the Next.js application. *(Next.js 16.5.3 App Router, `output: 'export'`, npm)*
+- [x] 1.2 Configure TypeScript. *(strict, alias `@/*`, sin `any` implícito)*
+- [x] 1.3 Configure styling and global fonts. *(`src/styles/tokens.css` + `globals.css`; IBM Plex Mono y Space Grotesk vía `next/font`)*
+- [x] 1.4 Establish the approved folder structure. *(D-008: `src/app`, `components/{layout,terminal,character,ui}`, `engine`, `data/{narrative/chapters,puzzles,portfolio}`, `hooks`, `styles`, `types`, `public/cinematics`)*
+- [x] 1.5 Configure linting and basic validation. *(ESLint 9 flat config con `eslint-config-next`; scripts `lint`, `typecheck`, `build`)*
+- [x] 1.6 Establish reusable application layouts. *(`RootLayout` + `AppShell` con soporte responsive ≤880px)*
+- [x] 1.7 Verify the initial production build. *(`lint`, `typecheck` y `build` sin errores; export estático en `out/`)*
 
-**Expected result:** A functional application foundation with no unnecessary dependencies.
+**Expected result:** A functional application foundation with no unnecessary dependencies. *(Solo `next`, `react`, `react-dom` en runtime; Framer Motion y Vitest no se instalan hasta que su fase los requiera.)*
 
 ---
 

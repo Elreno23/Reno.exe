@@ -1,0 +1,59 @@
+:root {
+  /* Color — DESIGN_SYSTEM.md §2 */
+  --color-obsidian: #0b0d0e;
+  --color-terminal: #9dff6a;
+  --color-danger: #ff3038;
+  --color-rust: #e87532;
+  --color-steel: #747d82;
+  --color-phosphor: #d7e0d9;
+
+  /* Surface derivada */
+  --color-surface: color-mix(in srgb, var(--color-obsidian) 94%, #ffffff);
+  --color-border: color-mix(in srgb, var(--color-steel) 40%, transparent);
+
+  /* Tipografía — §3 */
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2.25rem;
+
+  --leading-tight: 1.2;
+  --leading-body: 1.5;
+
+  /* Espaciado — §4 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+
+  --radius-control: 4px;
+
+  /* Capas — §4 */
+  --layer-base: 0;
+  --layer-raised: 10;
+  --layer-terminal: 20;
+  --layer-cinematic-media: 100;
+  --layer-crt-overlay: 110;
+  --layer-cinematic-controls: 120;
+  --layer-skynet: 200;
+  --layer-toast: 300;
+
+  /* Movimiento — §5 */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --breakpoint-main: 880px;
+  --content-max: 1440px;
+}
