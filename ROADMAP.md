@@ -4,7 +4,7 @@
 
 **Project:** RENO.EXE — THE LAST DEVELOPER
 
-**Current status:** PHASE 2 COMPLETE (A0–A10 implementados y verificados 2026-12-22; QA visual en navegador y contraste AA con CRT → Fase 7); PHASE 3 PENDING
+**Current status:** PHASE 2 COMPLETE (A0–A10 implementados y verificados 2026-12-22; QA visual en navegador y contraste AA con CRT → Fase 7); PHASE 3 IN PROGRESS (3.0 configurada)
 
 **Target:** Functional and visually polished MVP.
 
@@ -68,7 +68,7 @@ The objective is to establish the technical, visual and functional foundations b
 - A8 (2.8, validación de consistencia) ejecutada a nivel de código/SSR: solo tokens de color/tipografía/espaciado (sin hex sueltos fuera de `tokens.css`), Steel restringido a ≥14px/bordes/gráfico, Warning Red solo SKYNET/errores, Rust solo warning, tracking de rótulos unificado a 0.08em, footer con `color-mix` 70% (sin `opacity`), capas/z-index/reduced-motion correctos, todo texto visible localizado. QA visual en navegador real queda para Fase 7.
 - A9 (2.9) implementado y verificado: `PuzzleHost` compartido (título, instrucciones, tablero, feedback `role="status"`, pista colapsable accesible con sugerencia visual, acciones vía `ActionList`) y vistas `CircuitBoard` / `RouteGrid` / `PatternGrid` sobre `PuzzleCell` con estados `idle/active/connected/blocked/error` (color + forma + texto, pulso desactivado con reduced-motion, táctiles 44px). Verificado con ruta de preview temporal prerenderizada y eliminada. Lógica `PuzzleDefinition`, `onMistake`/`onSkip`, hints tras 3 errores y focus trap quedan para 3.9/3.10 (D-016).
 - A10 (2.10) implementado y verificado: `CinematicPlayer` — vídeo silenciado con `preload="none"` + `playsInline`, `poster` obligatorio, letterbox 16:9 `object-fit: contain`, caption con scrim, `BUFFERING FEED…` con `role="status"`, fallback (`fallbackLines` vía `OutputLog` + poster) en error de asset, y con `prefers-reduced-motion` poster + fallback sin reproducción; `[SKIP ▸]` aparece tras 1.5s y es operable por teclado. Verificado con ruta de preview temporal prerenderizada y eliminada (muted/preload/poster/caption confirmados en HTML). Cableado con nodos `cinematic` del motor en 3.11.
-- Pendiente: selector/estado global de idioma (FR-20/FR-21; aún sin tarea asignada). QA visual en navegador real y contraste con CRT activos → Fase 7.
+- Pendiente: selector/estado global de idioma (→ 3.12, D-020; antes robustecer typewriter M9). QA visual en navegador real y contraste con CRT activos → Fase 7.
 
 ### Tasks
 
@@ -89,10 +89,11 @@ The objective is to establish the technical, visual and functional foundations b
 
 # PHASE 3 — NARRATIVE ENGINE
 
-**Status:** PENDING
+**Status:** IN PROGRESS (setup autorizado)
 
 ### Tasks
 
+- [x] 3.0 Configure Vitest + Testing Library. *(D-005/D-019; 2026-12-22: Vitest 5.1 + jsdom + `@vitejs/plugin-react` + Testing Library (react/jest-dom/user-event); `vitest.config.mts` con alias `@`, setup con cleanup y mock de `matchMedia`; scripts `test`/`test:watch`; suite de humo: 5 archivos, 14 tests — CrtOverlay, EmptyState, StatusIndicators, PuzzleCell, useTypewriter — `lint`/`typecheck`/`build`/`test` en verde)*
 - [ ] 3.1 Define the narrative data structures.
 - [ ] 3.2 Implement dialogue rendering.
 - [ ] 3.3 Implement interactive choices.
@@ -104,6 +105,7 @@ The objective is to establish the technical, visual and functional foundations b
 - [ ] 3.9 Define the shared puzzle contract (`PuzzleDefinition`) and pure validators for the three mechanics (circuit, route, pattern) — D-016.
 - [ ] 3.10 Implement `puzzle` nodes with `onMistake` / `onSkip` transitions and contextual hints (auto-suggested after 3 mistakes, visitor keeps control).
 - [ ] 3.11 Implement `cinematic` nodes with mandatory fallback text and reduced-motion support — D-014.
+- [ ] 3.12 Implement global language state and selector (persisted, FR-20/FR-21). *(D-020; antes: robustecer typewriter M9)*
 
 **Expected result:** A functional branching narrative independent of the visual components.
 
