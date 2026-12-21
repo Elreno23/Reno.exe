@@ -12,15 +12,28 @@ La historia es corta y densa: ~5 capítulos, 15–25 nodos por capítulo máximo
 
 ## 3. Characters
 
-### Reno
+### Reno (v2 — APPROVED, D-010)
 
-- **Rol:** último desarrollador de la Resistencia. Pragmático, desconfiado al inicio, con humor seco de superviviente. Habla como un desarrollador: precisa, con jerga técnica y escepticismo hacia los sistemas.
-- **Arco:** de verificar si el visitante es humano o una trampa de SKYNET → a confiar (o no) y delegar en él la última decisión crítica.
+- **Naturaleza:** literalmente un reno antropomórfico. No es un humano ni un cyborg con cuernos: sus rasgos de cérvido (hocico, orejas, astas) son inequívocos y esenciales para su identidad.
+- **Rol:** último desarrollador de la Resistencia. Competente y consciente de serlo: la despreocupación es la postura de quien domina la situación, no negligencia ni falta de inteligencia.
+- **Referencias de actitud:** Terminator (presencia intimidante, calma, seguridad despreocupada) + Duke Nukem (macarra, fanfarrón, gamberra, provocador) + Johnny Silverhand (rebelde, carismático, desafiante, antisistema).
+- **Tono:** chulo, descarado, despreocupado. Humor sarcástico, gamberro, ocasionalmente negro. Provoca por igual al visitante y a SKYNET (se mofa de SKYNET en los nodos de intervención, reforzando las escenas `effect: 'skynet'`).
+- **Lenguaje:** informal y directo: frases cortas, puyas, apodos al visitante. La jerga técnica es real y precisa, pero envuelta en actitud.
+- **Arco (sin cambios):** de verificar si el visitante es humano o una trampa de SKYNET → a confiar (o no). Verifica burlándose, no con cautela formal. Puede terminar desconfiando (finales `MARTYR`/`GHOST`).
 - **Reglas de escritura:**
-  1. Nunca melodramático; la emotividad se insinúa, no se declara.
-  2. Jerga técnica real, no tecno-babbling.
-  3. Se dirige al visitante como a un igual técnico.
-- **Visual:** retrato estilo terminal/HUD (artwork provisional en Fase 2, definitivo en Fase 4 — gate de aprobación).
+  1. Prohibida la solemnidad y la épica declarativa: si hay emotividad, una sola línea, tapada inmediatamente con una pulla.
+  2. Provoca, no humilla: nunca cruel con el visitante.
+  3. Jerga técnica real, no tecno-babbling.
+  4. Bajo presión (ch3 BRECHA) su actitud se vuelve más filosa y desafiante — nunca dramática.
+- **Identidad visual (para Fase 4):**
+  1. Anatomía y rostro de reno reconocibles: hocico, orejas y rasgos animales.
+  2. Astas grandes y visibles, con marcas de desgaste y alguna punta rota.
+  3. Estética cyberpunk/postapocalíptica de héroe de acción años 80.
+  4. Chaqueta de cuero negra con parches/insignias de la Resistencia, cuello alto.
+  5. Modificaciones tecnológicas: implante ocular (mira HUD sobre un ojo), puño/brazo con placa metálica, cicatrices cruzando hocico y ceja.
+  6. Accesorios: gafas de sol subidas sobre el hocico, ojal metálico en una oreja.
+  7. Postura despreocupada (apoyado en la consola); sonrisa lateral con colmillos en momentos de provocación.
+  8. Paleta dentro del design system existente (cuero = Steel/obsidiana; implante = Rust/Warning Red). Retrato en `CharacterPanel`, sin cambios de layout. Artwork definitivo: gate propio (D-012).
 
 ### SKYNET
 
@@ -69,7 +82,7 @@ Regla: los flags se definen aquí primero y solo se crean en datos si están en 
 
 Todos los finales desbloquean la sección portafolio completa (FR-15: accesible de todos modos).
 
-## 7. Sample dialogue (tono de referencia, sujeto a aprobación)
+## 7. Sample dialogue (tono de referencia, según Reno v2)
 
 ```
 [ch1.1 — scene: calm]
@@ -77,9 +90,9 @@ SYSTEM  > CONEXIÓN ENTRANTE DETECTADA :: NODO 7-R
 SYSTEM  > CIFRADO: DESCONOCIDO — ORIGEN: EXTERIOR
 
 [ch1.2 — dialogue: reno]
-RENO    > Espera. Ahí fuera hay pocos que sigan siendo personas.
-RENO    > Y de los que son personas, menos aún saben escribir código.
-RENO    > Antes de abrir nada, una pregunta: ¿quién eres y por qué estás tocando mi puerta?
+RENO    > Vaya. Otro alguien tocando la única puerta del planeta que no quiere visitas.
+RENO    > Relájate. Si fueras SKYNET ya me habrías pedido la contraseña. Con más modales.
+RENO    > Antes de abrir nada, una cosita: ¿quién eres y por qué estás llamando a mi puerta?
 
 [ch1.3 — choice]
 > "Soy desarrollador. Buscaba esta señal."          → sets identity_honest=true
@@ -98,8 +111,9 @@ RENO    > Antes de abrir nada, una pregunta: ¿quién eres y por qué estás toc
 
 ## 9. Open narrative decisions (requieren aprobación humana)
 
-1. Aprobación de premisa, capítulos y tabla de finales (§4, §6).
-2. Aprobación del tono y personalidad de Reno (§3) — nivel 3.
-3. Aprobación del tratamiento de SKYNET (§3) — nivel 3.
-4. Aprobación del idioma de la experiencia (D-006).
-5. Artwork definitivo de ambos personajes (Fase 4, gate propio).
+1. ~~Aprobación de la identidad de Reno~~ — **APPROVED** (D-010, 2026-12-21).
+2. Aprobación del tono y personalidad de Reno v2 aplicada a todo el guion cuando se redacten los capítulos (Fase 3, validación de consistencia).
+3. Aprobación del tratamiento de SKYNET (D-010b) — nivel 3.
+4. Aprobación de premisa, capítulos y tabla de finales (§4, §6).
+5. Aprobación del idioma de la experiencia (D-006).
+6. Artwork definitivo de ambos personajes (Fase 4, gate propio D-012).

@@ -13,7 +13,8 @@ Registro de decisiones arquitectónicas y estratégicas. Estados: `PROPOSED` / `
 | D-007 | Modelo narrativo refinado: `conditions[]` + `onEnter`, SKYNET como nodos `scene` con `effect`, `ending.achievement` | PROPOSED | Incorpora correcciones del informe de Fase 0; definido en SPEC §5.1 |
 | D-008 | Estructura de carpetas y separación `engine/` / `data/` / `components/` | PROPOSED | Informe Fase 0 §4 |
 | D-009 | Estructura narrativa: 5 capítulos + 4 finales (`ALLY`, `EXTRACTED`, `MARTYR`, `GHOST`) | PROPOSED | `NARRATIVE.md` §4, §6. Nivel 3 |
-| D-010 | Tono y personalidad de Reno y tratamiento de SKYNET | PROPOSED | `NARRATIVE.md` §3. Nivel 3 |
+| D-010 | Identidad de Reno v2: reno antropomórfico con estética de héroe de acción 80s (Terminator / Duke Nukem / Johnny Silverhand); personalidad chula, sarcástica, gamberra y antisistema; visual según NARRATIVE.md §3.2 | APPROVED | Aprobación humana 2026-12-21. El tratamiento de SKYNET permanece PROPOSED (ver D-010b) |
+| D-010b | Tratamiento de SKYNET: presencia impersonal, mensajes de sistema fríos, sin diálogo | PROPOSED | NARRATIVE.md §3 |
 | D-011 | Contenido profesional real (perfil, CV, proyectos, contacto) | BLOCKED | Pendiente de datos del propietario; necesario para Fase 5 |
 | D-012 | Artwork definitivo de Reno y SKYNET | BLOCKED | Gate propio de Fase 4 |
 | D-013 | Design System: paleta fija, IBM Plex Mono + Space Grotesk, budget de efectos | PROPOSED | `DESIGN_SYSTEM.md` |
