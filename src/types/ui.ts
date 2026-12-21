@@ -18,6 +18,11 @@ export type HqStatusViewModel = {
   threat: StatusIndicatorViewModel;
 };
 
+export type CharacterViewModel = {
+  name: LocalizedText;
+  role: LocalizedText;
+};
+
 export type Speaker = 'reno' | 'skynet' | 'system';
 
 export type TerminalLineViewModel = {

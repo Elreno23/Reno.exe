@@ -8,13 +8,14 @@
   --color-phosphor: #d7e0d9;
 
   /* Surface derivada */
-  --color-surface: color-mix(in srgb, var(--color-obsidian) 94%, #ffffff);
+  --color-surface: color-mix(in srgb, var(--color-obsidian) 98%, #ffffff);
   --color-border: color-mix(in srgb, var(--color-steel) 40%, transparent);
 
   /* Tipografía — §3 */
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
   --font-display: 'Space Grotesk', system-ui, sans-serif;
 
+  --text-2xs: 0.6875rem;
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;

@@ -1,0 +1,10 @@
+.message {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: color-mix(in srgb, var(--color-phosphor) 70%, transparent);
+}
+
+.prefix {
+  color: var(--color-terminal);
+  letter-spacing: 0.08em;
+}

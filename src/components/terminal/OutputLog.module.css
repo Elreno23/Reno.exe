@@ -1,0 +1,48 @@
+.output {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  min-height: 240px;
+  padding: var(--space-4);
+  overflow-y: auto;
+  font-size: var(--text-sm);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.speaker {
+  letter-spacing: 0.08em;
+  color: var(--color-terminal);
+}
+
+.line[data-speaker='skynet'] .speaker {
+  color: var(--color-danger);
+}
+
+.line[data-speaker='system'] .speaker {
+  color: color-mix(in srgb, var(--color-phosphor) 70%, transparent);
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-phosphor);
+}
+
+@media (max-width: 879.98px) {
+  .line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .speaker {
+    font-size: var(--text-xs);
+  }
+}

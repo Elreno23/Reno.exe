@@ -4,7 +4,7 @@
 
 **Project:** RENO.EXE — THE LAST DEVELOPER
 
-**Current status:** PHASE 1 COMPLETE (VERIFIED 2026-12-21); PHASE 2 READY
+**Current status:** PHASE 1 COMPLETE (VERIFIED 2026-12-21); PHASE 2 IN PROGRESS (Bloque A: A0–A4 implementado y verificado)
 
 **Target:** Functional and visually polished MVP.
 
@@ -57,7 +57,13 @@ The objective is to establish the technical, visual and functional foundations b
 
 # PHASE 2 — VISUAL INTERFACE
 
-**Status:** PENDING
+**Status:** IN PROGRESS
+
+**Progress (2026-12-21):**
+- Bloque A implementado y verificado (`lint`, `typecheck`, `build`): contrato UI (`src/types/ui.ts`), HQ shell responsive con 3 zonas, terminal + `OutputLog` con typewriter accesible, panel de personaje e indicador provisional de artwork, hooks de reduced-motion/typewriter, `CrtOverlay`.
+- Auditoría visual read-only aplicada: jerarquía de superficies (terminal protagonista), salida apilada en móvil, outline h1/h2/h3, `tabIndex` en el log, etiquetas/aria-label bilingües en componentes existentes, `--color-surface` a +2%, CRT sin flicker continuo, `EmptyState` (`SYSTEM >`), Space Grotesk en marca y nombre.
+- A5 implementado y verificado: `StatusIndicators` en cabecera (forma + etiqueta + valor, tonos, fila comprimida en móvil) alimentado por `HqStatusViewModel`; `PROVISIONAL_STATUS` en `page.tsx` hasta el cableado con el motor (Fase 3, FR-2).
+- Pendiente: selector/estado global de idioma (sin tarea asignada; FR-20/FR-21), 2.6–2.10. Cambios de Fase 2 aún sin commit.
 
 ### Tasks
 
@@ -218,7 +224,7 @@ The objective is to establish the technical, visual and functional foundations b
 
 ## CURRENT EXECUTION RULE
 
-The project is in PHASE 1 (PROJECT FOUNDATION), authorized to start.
+The project is in PHASE 2 (VISUAL INTERFACE), authorized to continue with the approved roadmap.
 
 Approved and binding: D-001…D-010 (incl. D-010b), D-009 (structure level), D-013 (with amendments), D-014 (concept), D-016, D-017, D-018 (see DECISIONS.md).
 

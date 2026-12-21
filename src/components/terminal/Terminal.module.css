@@ -1,7 +1,7 @@
 .terminal {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 0;
   flex: 1;
   min-width: 0;
 }
@@ -10,47 +10,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-terminal) 30%, transparent);
+  background-color: color-mix(in srgb, var(--color-terminal) 8%, transparent);
 }
 
 .title {
+  margin: 0;
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: var(--leading-tight);
   text-transform: uppercase;
   color: var(--color-terminal);
-}
-
-.output {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  flex: 1;
-  min-height: 240px;
-  overflow-y: auto;
-}
-
-.line {
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-}
-
-.speaker {
-  letter-spacing: 0.08em;
-  color: var(--color-terminal);
-}
-
-.line[data-speaker='skynet'] .speaker {
-  color: var(--color-danger);
-}
-
-.line[data-speaker='system'] .speaker {
-  color: var(--color-phosphor);
-  opacity: 0.7;
-}
-
-.text {
-  color: var(--color-phosphor);
 }

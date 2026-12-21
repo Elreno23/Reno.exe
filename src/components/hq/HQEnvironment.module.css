@@ -31,6 +31,10 @@
 
 .terminal {
   grid-area: terminal;
+  gap: 0;
+  padding: 0;
+  border-color: color-mix(in srgb, var(--color-terminal) 34%, transparent);
+  background-color: var(--color-obsidian);
 }
 
 .character {
@@ -39,6 +43,8 @@
 
 .environment {
   grid-area: environment;
+  border-color: color-mix(in srgb, var(--color-steel) 22%, transparent);
+  background-color: transparent;
 }
 
 @media (min-width: 880px) {

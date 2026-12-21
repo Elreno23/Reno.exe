@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Mono, Space_Grotesk } from 'next/font/google';
+import { CrtOverlay } from '@/components/ui/CrtOverlay';
 import '@/styles/globals.css';
 
 const mono = IBM_Plex_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['400', '700'],
   variable: '--font-mono',
   display: 'swap',
 });
 
 const display = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['500', '700'],
   variable: '--font-display',
   display: 'swap',
 });
@@ -31,7 +32,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className={`${mono.variable} ${display.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <CrtOverlay />
+      </body>
     </html>
   );
 }
