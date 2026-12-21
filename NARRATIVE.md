@@ -107,13 +107,13 @@ RENO    > Antes de abrir nada, una cosita: ¿quién eres y por qué estás llama
 3. Todo `next`/`conditions` referencian nodos que existen (verificado por test de grafo).
 4. Cada flag aparece en la tabla §5; cualquier flag nuevo exige actualizar este documento primero.
 5. Las líneas de diálogo: máx. ~90 caracteres por línea (ancho de terminal), sin markdown dentro de líneas (el texto es plano).
-6. El contenido narrativo se escribe en el idioma aprobado en D-006 (español, PROPOSED).
+6. El contenido narrativo se redacta en español e inglés (D-006, bilingüe): cada `line`, `label`, `prompt` y `epilogue` es un `LocalizedText { es, en }`. La voz del personaje es la misma en ambos idiomas (aplicar las reglas §3 en las dos versiones).
 
 ## 9. Open narrative decisions (requieren aprobación humana)
 
 1. ~~Aprobación de la identidad de Reno~~ — **APPROVED** (D-010, 2026-12-21).
 2. Aprobación del tono y personalidad de Reno v2 aplicada a todo el guion cuando se redacten los capítulos (Fase 3, validación de consistencia).
 3. Aprobación del tratamiento de SKYNET (D-010b) — nivel 3.
-4. Aprobación de premisa, capítulos y tabla de finales (§4, §6).
-5. Aprobación del idioma de la experiencia (D-006).
+4. Aprobación de premisa, capítulos y tabla de finales (§4, §6) — D-009, PROPOSED.
+5. ~~Idioma de la experiencia~~ — **APPROVED con modificación** (D-006: bilingüe ES/EN).
 6. Artwork definitivo de ambos personajes (Fase 4, gate propio D-012).

@@ -23,7 +23,7 @@ La experiencia funciona simultáneamente como portafolio profesional: la informa
 - Backend, base de datos o servicios externos.
 - Animación compleja de personajes o generación de voz.
 - Multiusuario, cuentas o sincronización en la nube.
-- Internacionalización (idioma único a definir: español por defecto, PROPOSED).
+- Un framework de i18n completo (next-intl, react-i18next): el bilingüismo (D-006) se resuelve con `LocalizedText` nativo, sin dependencias.
 
 ## 4. Functional requirements
 
@@ -61,6 +61,12 @@ La experiencia funciona simultáneamente como portafolio profesional: la informa
 - FR-18. Progreso narrativo recuperable al recargar (`continue`).
 - FR-19. Estados de carga, vacío y error definidos donde aplique.
 
+### 4.6 Idioma (D-006, aprobada con modificación)
+
+- FR-20. La experiencia es bilingüe: español e inglés, seleccionable por el visitante.
+- FR-21. El idioma elegido se persiste en `localStorage` y se aplica a narrativa, portafolio e interfaz de terminal.
+- FR-22. Todo texto de contenido narrativo y portafolio se define como `LocalizedText { es, en }` en los archivos de datos; el motor no distingue idiomas.
+
 ## 5. Technical specification
 
 - Stack: Next.js (App Router), TypeScript, React 18+, CSS Modules + tokens CSS, Framer Motion (solo transiciones justificadas).
@@ -71,17 +77,19 @@ La experiencia funciona simultáneamente como portafolio profesional: la informa
 - Testing: Vitest + Testing Library (PROPOSED). Ver `DECISIONS.md` D-007.
 - Deploy objetivo: sitio estático (`output: 'export'` opcional), sin features de servidor.
 
-### 5.1 Modelo narrativo (refinado, incorpora correcciones del informe de Fase 0)
+### 5.1 Modelo narrativo (refinado, incorpora correcciones del informe de Fase 0 y D-006)
 
 ```ts
 type ChapterId = string;   // 'ch1' | 'ch2' | ...
 type NodeId = string;      // 'ch2.3' etc.
 type EndingId = string;    // 'end-ally', ...
+type Language = 'es' | 'en';
+type LocalizedText = { es: string; en: string };  // D-006: todo contenido bilingüe
 
 type Condition = { flag: string; equals?: boolean | number | string };
 
 type NarrativeOption = {
-  label: string;
+  label: LocalizedText;
   next: NodeId | EndingId;
   sets?: Record<string, boolean | number | string>;
   conditions?: Condition[];   // opción visible/solo si se cumple
@@ -90,22 +98,24 @@ type NarrativeOption = {
 type NarrativeNode =
   | { kind: 'dialogue'; id: NodeId; chapter: ChapterId;
       speaker: 'reno' | 'skynet' | 'system';
-      lines: string[];
+      lines: LocalizedText[];
       onEnter?: Record<string, boolean | number | string>;
       next: NodeId | EndingId }
   | { kind: 'scene'; id: NodeId; chapter: ChapterId;
       effect: 'skynet' | 'alert' | 'calm';
-      lines: string[];
+      lines: LocalizedText[];
       onEnter?: Record<string, boolean | number | string>;
       next: NodeId | EndingId }
   | { kind: 'choice'; id: NodeId; chapter: ChapterId;
-      prompt: string;
+      prompt: LocalizedText;
       options: NarrativeOption[] }
   | { kind: 'ending'; id: EndingId;
-      title: string;
-      epilogue: string[];
+      title: LocalizedText;
+      epilogue: LocalizedText[];
       achievement?: string };
 ```
+
+Nota D-006: el motor, el estado y la persistencia son agnósticos del idioma; el idioma activo es estado de UI (persistido aparte) y solo afecta a la presentación. Los flags (`identity_honest`, `trust_level`, …) nunca contienen texto localizado.
 
 Correcciones respecto a la propuesta inicial:
 
@@ -145,3 +155,4 @@ type NarrativeState = {
 4. Información profesional accesible sin narrativa (FR-15).
 5. Al menos 3 finales alcanzables y verificables por test.
 6. Contraste AA en toda la interfaz.
+7. Contenido completo en español e inglés (FR-20–FR-22), sin textos sin traducir.
