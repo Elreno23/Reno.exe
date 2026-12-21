@@ -23,9 +23,9 @@
 }
 
 .main {
-  display: grid;
-  place-items: center;
-  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .footer {
@@ -36,10 +36,4 @@
   text-transform: uppercase;
   color: var(--color-phosphor);
   opacity: 0.7;
-}
-
-@media (min-width: 880px) {
-  .main {
-    padding: var(--space-6) var(--space-5);
-  }
 }
