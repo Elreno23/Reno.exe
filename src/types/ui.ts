@@ -1,4 +1,6 @@
-import type { LocalizedText } from './content';
+import type { LocalizedText, Speaker } from './content';
+
+export type { Speaker };
 
 export type IndicatorTone = 'nominal' | 'warning' | 'alert' | 'neutral';
 
@@ -40,8 +42,6 @@ export type PuzzleCellViewModel = {
   label?: LocalizedText;
   state: PuzzleCellState;
 };
-
-export type Speaker = 'reno' | 'skynet' | 'system';
 
 export type TerminalLineViewModel = {
   id: string;

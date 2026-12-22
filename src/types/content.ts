@@ -5,6 +5,8 @@ export type LocalizedText = {
   en: string;
 };
 
+export type Speaker = 'reno' | 'skynet' | 'system';
+
 export type MediaAsset = {
   kind: 'video' | 'image';
   src: string;

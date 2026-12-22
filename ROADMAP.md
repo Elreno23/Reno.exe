@@ -4,7 +4,7 @@
 
 **Project:** RENO.EXE — THE LAST DEVELOPER
 
-**Current status:** PHASE 2 COMPLETE (A0–A10 implementados y verificados 2026-12-22; QA visual en navegador y contraste AA con CRT → Fase 7); PHASE 3 IN PROGRESS (3.0 configurada)
+**Current status:** PHASE 2 COMPLETE (A0–A10 implementados y verificados 2026-12-22; QA visual en navegador y contraste AA con CRT → Fase 7); PHASE 3 IN PROGRESS (3.0 configurada; motor puro 3.1/3.4/3.5/3.6 implementado y verificado)
 
 **Target:** Functional and visually polished MVP.
 
@@ -89,17 +89,23 @@ The objective is to establish the technical, visual and functional foundations b
 
 # PHASE 3 — NARRATIVE ENGINE
 
-**Status:** IN PROGRESS (setup autorizado)
+**Status:** IN PROGRESS (motor puro 3.1/3.4/3.5/3.6 implementado y verificado)
+
+**Progress (2026-12-23):**
+- 3.1 implementado y verificado: `src/types/narrative.ts` (`NARRATIVE_STATE_VERSION = 1`, `FlagValue`/`FlagSets`/`Condition`/`NarrativeOption`, unión `NarrativeNode` — dialogue/scene/choice/cinematic/puzzle/ending —, `HistoryEntry`, `NarrativeState`); `Speaker` movido a `src/types/content.ts` (dominio) y re-exportado desde `src/types/ui.ts`.
+- 3.4/3.6 implementados y verificados (TS puro sin React): `src/engine/graph.ts` (`buildGraph` con error en ids duplicados, `getNode` con error en id desconocido), `src/engine/flags.ts` (`applyFlagSets` inmutable, `matchesCondition` — `equals` omitido = comprueba existencia; `equals: 0` es igualdad —, `areConditionsMet`), `src/engine/actions.ts` + `src/engine/reducer.ts` (`createInitialState`, `createNarrativeReducer`: `ADVANCE`, `CHOOSE_OPTION` indexa el array completo con filtro de condiciones, `PUZZLE_SUCCEEDED`/`PUZZLE_MISTAKE`/`PUZZLE_SKIPPED`; acción no aplicable al nodo o índice inválido → no-op; id desconocido → throw; entrada en `ending` marca `completed`/`reachedEndingId`, añade a `unlockedEndings` sin duplicados y conserva el último capítulo), `src/engine/selectors.ts` (`getCurrentNode`, `getSelectableOptions` devolviendo índices originales). `chosenLabel` sin poblar (agnóstico de idioma; se decide en 3.12). Contador de errores de puzzle (3 → hint) queda en el estado local del componente (3.10).
+- 3.5 implementado y verificado: `src/engine/persistence.ts` — `saveNarrativeState`/`loadNarrativeState`/`clearNarrativeState`, clave `reno-exe:narrative`, validación estructural y de versión (JSON corrupto/forma inválida/versión distinta → `null`), SSR-safe (`getStorage` → `undefined`), nunca lanza (entornos bloqueados → `false`/`null`). Migraciones al subir `NARRATIVE_STATE_VERSION` pendientes de definir.
+- Tests: `flags.test.ts`, `graph.test.ts`, `reducer.test.ts` (incluye selectors), `persistence.test.ts` — 38 tests nuevos; suite total 9 archivos / 52 tests en verde. `lint`/`typecheck`/`build` en verde.
 
 ### Tasks
 
 - [x] 3.0 Configure Vitest + Testing Library. *(D-005/D-019; 2026-12-22: Vitest 5.1 + jsdom + `@vitejs/plugin-react` + Testing Library (react/jest-dom/user-event); `vitest.config.mts` con alias `@`, setup con cleanup y mock de `matchMedia`; scripts `test`/`test:watch`; suite de humo: 5 archivos, 14 tests — CrtOverlay, EmptyState, StatusIndicators, PuzzleCell, useTypewriter — `lint`/`typecheck`/`build`/`test` en verde)*
-- [ ] 3.1 Define the narrative data structures.
+- [x] 3.1 Define the narrative data structures. *(`src/types/narrative.ts`; `Speaker` en `content.ts`; 2026-12-23)*
 - [ ] 3.2 Implement dialogue rendering.
 - [ ] 3.3 Implement interactive choices.
-- [ ] 3.4 Implement narrative state management.
-- [ ] 3.5 Implement persistent consequences between chapters.
-- [ ] 3.6 Implement conditional narrative transitions.
+- [x] 3.4 Implement narrative state management. *(`src/engine/reducer.ts` + `actions.ts` + `selectors.ts`; 2026-12-23)*
+- [x] 3.5 Implement persistent consequences between chapters. *(`src/engine/persistence.ts` localStorage versionado; 2026-12-23)*
+- [x] 3.6 Implement conditional narrative transitions. *(`src/engine/flags.ts` + filtro en reducer/selectors; 2026-12-23)*
 - [ ] 3.7 Implement multiple endings.
 - [ ] 3.8 Test narrative consistency and state transitions.
 - [ ] 3.9 Define the shared puzzle contract (`PuzzleDefinition`) and pure validators for the three mechanics (circuit, route, pattern) — D-016.
