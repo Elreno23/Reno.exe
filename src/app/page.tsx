@@ -2,52 +2,19 @@ import { CharacterPanel } from '@/components/character/CharacterPanel';
 import { HQEnvironment } from '@/components/hq/HQEnvironment';
 import { StatusIndicators } from '@/components/hq/StatusIndicators';
 import { AppShell } from '@/components/layout/AppShell';
-import { Terminal } from '@/components/terminal/Terminal';
+import { StoryTerminal } from '@/components/narrative/StoryTerminal';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { NARRATIVE_ENTRY_NODE_ID, NARRATIVE_GRAPH } from '@/data/narrative';
+import { NarrativeProvider } from '@/state/NarrativeContext';
 import type { Language, LocalizedText } from '@/types/content';
-import type {
-  ActionViewModel,
-  CharacterViewModel,
-  HqStatusViewModel,
-  TerminalLineViewModel,
-} from '@/types/ui';
+import type { CharacterViewModel, HqStatusViewModel } from '@/types/ui';
 
 const LANGUAGE: Language = 'es';
-
-const SAMPLE_LINES: TerminalLineViewModel[] = [
-  {
-    id: 'sample-1',
-    speaker: 'system',
-    text: {
-      es: 'Conexión establecida. Interfaz en construcción.',
-      en: 'Connection established. Interface under construction.',
-    },
-  },
-];
 
 const ENVIRONMENT_PLACEHOLDER: LocalizedText = {
   es: 'Entorno del cuartel general.',
   en: 'Headquarters environment.',
 };
-
-const PROVISIONAL_ACTIONS: ActionViewModel[] = [
-  {
-    id: 'sample-profile',
-    label: { es: 'Ver perfil', en: 'View profile' },
-    variant: 'primary',
-  },
-  {
-    id: 'sample-projects',
-    label: { es: 'Proyectos', en: 'Projects' },
-    variant: 'secondary',
-  },
-  {
-    id: 'sample-continue',
-    label: { es: 'Continuar ▸', en: 'Continue ▸' },
-    variant: 'secondary',
-    disabled: true,
-  },
-];
 
 const PROVISIONAL_STATUS: HqStatusViewModel = {
   connection: {
@@ -93,26 +60,22 @@ export default function HomePage() {
         <StatusIndicators status={PROVISIONAL_STATUS} language={LANGUAGE} />
       }
     >
-      <HQEnvironment
-        language={LANGUAGE}
-        terminal={
-          <Terminal
-            lines={SAMPLE_LINES}
-            actions={PROVISIONAL_ACTIONS}
-            language={LANGUAGE}
-          />
-        }
-        character={
-          <CharacterPanel
-            character={RENO}
-            portraitAlt={RENO_PORTRAIT_ALT}
-            language={LANGUAGE}
-          />
-        }
-        environment={
-          <EmptyState message={ENVIRONMENT_PLACEHOLDER} language={LANGUAGE} />
-        }
-      />
+      <NarrativeProvider graph={NARRATIVE_GRAPH} entryNodeId={NARRATIVE_ENTRY_NODE_ID}>
+        <HQEnvironment
+          language={LANGUAGE}
+          terminal={<StoryTerminal language={LANGUAGE} />}
+          character={
+            <CharacterPanel
+              character={RENO}
+              portraitAlt={RENO_PORTRAIT_ALT}
+              language={LANGUAGE}
+            />
+          }
+          environment={
+            <EmptyState message={ENVIRONMENT_PLACEHOLDER} language={LANGUAGE} />
+          }
+        />
+      </NarrativeProvider>
     </AppShell>
   );
 }

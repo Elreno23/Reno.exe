@@ -4,7 +4,7 @@
 
 **Project:** RENO.EXE — THE LAST DEVELOPER
 
-**Current status:** PHASE 2 COMPLETE (A0–A10 implementados y verificados 2026-12-22; QA visual en navegador y contraste AA con CRT → Fase 7); PHASE 3 IN PROGRESS (3.0 configurada; motor puro 3.1/3.4/3.5/3.6 implementado y verificado)
+**Current status:** PHASE 2 COMPLETE (A0–A10 implementados y verificados 2026-12-22; QA visual en navegador y contraste AA con CRT → Fase 7); PHASE 3 IN PROGRESS (3.0 configurada; motor puro 3.1/3.4/3.5/3.6 y puente React 3.2/3.3 implementados y verificados)
 
 **Target:** Functional and visually polished MVP.
 
@@ -96,13 +96,16 @@ The objective is to establish the technical, visual and functional foundations b
 - 3.4/3.6 implementados y verificados (TS puro sin React): `src/engine/graph.ts` (`buildGraph` con error en ids duplicados, `getNode` con error en id desconocido), `src/engine/flags.ts` (`applyFlagSets` inmutable, `matchesCondition` — `equals` omitido = comprueba existencia; `equals: 0` es igualdad —, `areConditionsMet`), `src/engine/actions.ts` + `src/engine/reducer.ts` (`createInitialState`, `createNarrativeReducer`: `ADVANCE`, `CHOOSE_OPTION` indexa el array completo con filtro de condiciones, `PUZZLE_SUCCEEDED`/`PUZZLE_MISTAKE`/`PUZZLE_SKIPPED`; acción no aplicable al nodo o índice inválido → no-op; id desconocido → throw; entrada en `ending` marca `completed`/`reachedEndingId`, añade a `unlockedEndings` sin duplicados y conserva el último capítulo), `src/engine/selectors.ts` (`getCurrentNode`, `getSelectableOptions` devolviendo índices originales). `chosenLabel` sin poblar (agnóstico de idioma; se decide en 3.12). Contador de errores de puzzle (3 → hint) queda en el estado local del componente (3.10).
 - 3.5 implementado y verificado: `src/engine/persistence.ts` — `saveNarrativeState`/`loadNarrativeState`/`clearNarrativeState`, clave `reno-exe:narrative`, validación estructural y de versión (JSON corrupto/forma inválida/versión distinta → `null`), SSR-safe (`getStorage` → `undefined`), nunca lanza (entornos bloqueados → `false`/`null`). Migraciones al subir `NARRATIVE_STATE_VERSION` pendientes de definir.
 - Tests: `flags.test.ts`, `graph.test.ts`, `reducer.test.ts` (incluye selectors), `persistence.test.ts` — 38 tests nuevos; suite total 9 archivos / 52 tests en verde. `lint`/`typecheck`/`build` en verde.
+- 3.2/3.3 implementados y verificados (puente React ↔ motor): `src/state/NarrativeContext.tsx` (`NarrativeProvider` + `useNarrative` con `useReducer`/Context según SPEC §5; guarda en `localStorage` tras cada interacción, sin sobrescribir la partida guardada en el primer render; sin hidratación automática — la recuperación con acción "continuar" es 6.4); `src/components/narrative/narrative-view.ts` (mapeo puro nodo→ `TerminalLineViewModel[]`/`ActionViewModel[]` por tipo: dialogue/scene con altavoz, choice con prompt + opciones seleccionables con índice original, cinematic con caption + `fallbackLines` + continuar, puzzle con prompt/instrucciones + salto provisional hasta 3.10, ending con título + epílogo sin acciones; `resolveNarrativeAction` para ids `narrative:advance`/`narrative:choice:<i>`/`narrative:puzzle-skip`); `src/components/narrative/StoryTerminal.tsx` conectado a `Terminal` (`onSelect` añadido) y cableado en `page.tsx`; `src/data/narrative/index.ts` (`NARRATIVE_GRAPH`, `NARRATIVE_ENTRY_NODE_ID`) + fragmento provisional `src/data/narrative/chapters/ch1.ts` (nodos ch1.1–ch1.8 + `end-preview`, tono del sample §7 de `NARRATIVE.md`, ES/EN; **PROVISIONAL — sustituir al redactar los capítulos completos**, `end-preview` no es final canónico).
+- Tests: `narrative-view.test.ts`, `StoryTerminal.test.tsx` — 13 nuevos; suite total 11 archivos / 65 tests en verde. `lint`/`typecheck`/`build` en verde.
+- Deuda técnica de este bloque: el log de terminal muestra solo las líneas del nodo actual (historial acumulado → valorar en Fase 6); foco de teclado tras cambiar de nodo (→ 6.5); "Continuar" no espera al typewriter; `PROVISIONAL_STATUS` aún no derivado de flags (FR-2); opciones de elección ocultas por condiciones sin comprobación de que quede al menos una visible (→ validación de grafo 3.8).
 
 ### Tasks
 
 - [x] 3.0 Configure Vitest + Testing Library. *(D-005/D-019; 2026-12-22: Vitest 5.1 + jsdom + `@vitejs/plugin-react` + Testing Library (react/jest-dom/user-event); `vitest.config.mts` con alias `@`, setup con cleanup y mock de `matchMedia`; scripts `test`/`test:watch`; suite de humo: 5 archivos, 14 tests — CrtOverlay, EmptyState, StatusIndicators, PuzzleCell, useTypewriter — `lint`/`typecheck`/`build`/`test` en verde)*
 - [x] 3.1 Define the narrative data structures. *(`src/types/narrative.ts`; `Speaker` en `content.ts`; 2026-12-23)*
-- [ ] 3.2 Implement dialogue rendering.
-- [ ] 3.3 Implement interactive choices.
+- [x] 3.2 Implement dialogue rendering. *(`narrative-view.ts` + `StoryTerminal` sobre `OutputLog`; content provisional en `chapters/ch1.ts`; 2026-12-23)*
+- [x] 3.3 Implement interactive choices. *(`ActionList` con opciones filtradas por condiciones e índices originales; `CHOOSE_OPTION`; 2026-12-23)*
 - [x] 3.4 Implement narrative state management. *(`src/engine/reducer.ts` + `actions.ts` + `selectors.ts`; 2026-12-23)*
 - [x] 3.5 Implement persistent consequences between chapters. *(`src/engine/persistence.ts` localStorage versionado; 2026-12-23)*
 - [x] 3.6 Implement conditional narrative transitions. *(`src/engine/flags.ts` + filtro en reducer/selectors; 2026-12-23)*
@@ -237,8 +240,8 @@ The objective is to establish the technical, visual and functional foundations b
 
 ## CURRENT EXECUTION RULE
 
-The project is in PHASE 2 (VISUAL INTERFACE), authorized to continue with the approved roadmap.
+The project is in PHASE 3 (NARRATIVE ENGINE), authorized to continue with the approved roadmap.
 
-Approved and binding: D-001…D-010 (incl. D-010b), D-009 (structure level), D-013 (with amendments), D-014 (concept), D-016, D-017, D-018 (see DECISIONS.md).
+Approved and binding: D-001…D-010 (incl. D-010b), D-009 (structure level), D-013 (with amendments), D-014 (concept), D-016, D-017, D-018, D-019, D-020 (see DECISIONS.md).
 
-Remaining gates: D-015 (PROPOSED — media asset production and clip budget), D-011 (BLOCKED — professional content for Phase 5), D-012 (BLOCKED — definitive artwork for Phase 4).
+Remaining gates: D-015 (PROPOSED — media asset production and clip budget), D-011 (BLOCKED — professional content for Phase 5), D-012 (BLOCKED — definitive artwork for Phase 4); validación del propietario del tono del guion cuando se redacten los capítulos completos (NARRATIVE.md §9.2).
