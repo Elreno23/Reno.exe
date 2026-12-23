@@ -112,7 +112,7 @@ describe('buildTerminalView', () => {
     expect(view.actions.map((action) => action.id)).toEqual([ADVANCE_ACTION_ID]);
   });
 
-  it('renders puzzle nodes with a skip action as an interim path', () => {
+  it('renders puzzle prompts without terminal actions because PuzzleHost owns interactions', () => {
     const node: NarrativeNode = {
       kind: 'puzzle',
       id: 'ch1.2',
@@ -128,17 +128,8 @@ describe('buildTerminalView', () => {
 
     const view = buildTerminalView(node, []);
 
-    expect(view.lines.map((line) => line.text.es)).toEqual([
-      'Repara el relay',
-      'Conecta los nodos',
-    ]);
-    expect(view.actions).toEqual([
-      {
-        id: PUZZLE_SKIP_ACTION_ID,
-        label: { es: 'Saltar puzzle', en: 'Skip puzzle' },
-        variant: 'secondary',
-      },
-    ]);
+    expect(view.lines.map((line) => line.text.es)).toEqual(['Repara el relay']);
+    expect(view.actions).toEqual([]);
   });
 
   it('renders ending nodes as system lines without actions', () => {

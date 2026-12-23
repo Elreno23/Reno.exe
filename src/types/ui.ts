@@ -41,6 +41,8 @@ export type PuzzleCellViewModel = {
   id: string;
   label?: LocalizedText;
   state: PuzzleCellState;
+  interactive?: boolean;
+  pressed?: boolean;
 };
 
 export type TerminalLineViewModel = {

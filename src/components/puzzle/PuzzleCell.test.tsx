@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import type { PuzzleCellViewModel } from '@/types/ui';
 import { PuzzleCell } from './PuzzleCell';
 
@@ -30,5 +31,36 @@ describe('PuzzleCell', () => {
     render(<PuzzleCell cell={{ id: 'bare', state: 'idle' }} language="es" />);
     expect(screen.queryByText('Nodo A')).not.toBeInTheDocument();
     expect(screen.getAllByText('Inactivo')).toHaveLength(2);
+  });
+
+  it('exposes an actionable button with pressed state when activation is provided', async () => {
+    const user = userEvent.setup();
+    const onActivate = vi.fn();
+
+    const { rerender } = render(
+      <PuzzleCell
+        cell={makeCell('idle')}
+        language="en"
+        onActivate={onActivate}
+        pressed={false}
+      />,
+    );
+
+    const button = screen.getByRole('button', { name: /Node A/ });
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(button);
+    expect(onActivate).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <PuzzleCell
+        cell={makeCell('idle')}
+        language="en"
+        onActivate={onActivate}
+        pressed
+        disabled
+      />,
+    );
+    expect(screen.getByRole('button', { name: /Node A/ })).toBeDisabled();
   });
 });

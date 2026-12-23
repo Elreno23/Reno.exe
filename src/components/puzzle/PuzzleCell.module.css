@@ -1,9 +1,11 @@
 .cell {
+  appearance: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
+  width: 100%;
   min-height: 44px;
   min-width: 0;
   padding: var(--space-1) var(--space-2);
@@ -15,7 +17,26 @@
   line-height: var(--leading-tight);
   text-align: center;
   text-transform: uppercase;
+  touch-action: manipulation;
   color: color-mix(in srgb, var(--color-phosphor) 70%, transparent);
+}
+
+button.cell:not(:disabled) {
+  cursor: pointer;
+}
+
+button.cell:hover:not(:disabled) {
+  border-color: var(--color-terminal);
+}
+
+button.cell:focus-visible {
+  outline: 2px solid var(--color-phosphor);
+  outline-offset: 2px;
+}
+
+button.cell:disabled {
+  cursor: not-allowed;
+  color: var(--color-steel);
 }
 
 .icon {

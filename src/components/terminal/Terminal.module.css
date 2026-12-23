@@ -26,8 +26,17 @@
   color: var(--color-terminal);
 }
 
+.content {
+  min-width: 0;
+  padding: 0 var(--space-4) var(--space-4);
+}
+
 @media (max-width: 879.98px) {
   .header {
     padding: var(--space-2) var(--space-3);
+  }
+
+  .content {
+    padding: 0 var(--space-3) var(--space-3);
   }
 }

@@ -12,12 +12,14 @@ type CircuitBoardProps = {
   nodes: PuzzleCellViewModel[];
   columns: number;
   language?: Language;
+  onSelect?: (cellId: string) => void;
 };
 
 export function CircuitBoard({
   nodes,
   columns,
   language = 'es',
+  onSelect,
 }: CircuitBoardProps) {
   return (
     <div
@@ -27,7 +29,15 @@ export function CircuitBoard({
       style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
     >
       {nodes.map((node) => (
-        <PuzzleCell key={node.id} cell={node} language={language} />
+        <PuzzleCell
+          key={node.id}
+          cell={node}
+          language={language}
+          onActivate={
+            onSelect && node.interactive !== false ? () => onSelect(node.id) : undefined
+          }
+          pressed={node.pressed}
+        />
       ))}
     </div>
   );

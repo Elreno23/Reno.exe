@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { Language } from '@/types/content';
 import type { ActionViewModel, TerminalLineViewModel } from '@/types/ui';
 import { ActionList } from './ActionList';
@@ -9,15 +10,27 @@ type TerminalProps = {
   actions?: ActionViewModel[];
   language?: Language;
   onSelect?: (actionId: string) => void;
+  children?: ReactNode;
 };
 
-export function Terminal({ lines, actions = [], language = 'es', onSelect }: TerminalProps) {
+export function Terminal({
+  lines,
+  actions = [],
+  language = 'es',
+  onSelect,
+  children,
+}: TerminalProps) {
   return (
-    <div className={styles.terminal}>
+    <div
+      className={styles.terminal}
+      tabIndex={-1}
+      data-story-terminal
+    >
       <header className={styles.header}>
         <h2 className={styles.title}>TERMINAL</h2>
       </header>
       <OutputLog lines={lines} language={language} />
+      {children ? <div className={styles.content}>{children}</div> : null}
       <ActionList actions={actions} language={language} onSelect={onSelect} />
     </div>
   );

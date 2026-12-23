@@ -9,7 +9,10 @@ export const PUZZLE_SKIP_ACTION_ID = 'narrative:puzzle-skip';
 export const CHOICE_ACTION_PREFIX = 'narrative:choice:';
 
 const CONTINUE_LABEL: LocalizedText = { es: 'Continuar ▸', en: 'Continue ▸' };
-const SKIP_PUZZLE_LABEL: LocalizedText = { es: 'Saltar puzzle', en: 'Skip puzzle' };
+export const SKIP_PUZZLE_LABEL: LocalizedText = {
+  es: 'Saltar puzzle',
+  en: 'Skip puzzle',
+};
 
 export type NarrativeTerminalView = {
   lines: TerminalLineViewModel[];
@@ -72,10 +75,8 @@ export function buildTerminalView(
 
     case 'puzzle':
       return {
-        lines: toLines(node.id, 'system', [node.prompt, node.instructions]),
-        actions: [
-          { id: PUZZLE_SKIP_ACTION_ID, label: SKIP_PUZZLE_LABEL, variant: 'secondary' },
-        ],
+        lines: toLines(node.id, 'system', [node.prompt]),
+        actions: [],
       };
 
     case 'ending':

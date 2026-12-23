@@ -59,11 +59,20 @@ const ICONS: Record<PuzzleCellState, ReactElement> = {
 type PuzzleCellProps = {
   cell: PuzzleCellViewModel;
   language?: Language;
+  onActivate?: () => void;
+  disabled?: boolean;
+  pressed?: boolean;
 };
 
-export function PuzzleCell({ cell, language = 'es' }: PuzzleCellProps) {
-  return (
-    <div className={styles.cell} data-state={cell.state}>
+export function PuzzleCell({
+  cell,
+  language = 'es',
+  onActivate,
+  disabled = false,
+  pressed,
+}: PuzzleCellProps) {
+  const content = (
+    <>
       <svg
         className={styles.icon}
         viewBox="0 0 12 12"
@@ -79,6 +88,27 @@ export function PuzzleCell({ cell, language = 'es' }: PuzzleCellProps) {
         {STATE_LABEL[cell.state][language]}
       </span>
       <span className="sr-only">{STATE_LABEL[cell.state][language]}</span>
-    </div>
+    </>
+  );
+
+  if (!onActivate) {
+    return (
+      <div className={styles.cell} data-state={cell.state}>
+        {content}
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className={styles.cell}
+      data-state={cell.state}
+      disabled={disabled}
+      aria-pressed={pressed}
+      onClick={onActivate}
+    >
+      {content}
+    </button>
   );
 }

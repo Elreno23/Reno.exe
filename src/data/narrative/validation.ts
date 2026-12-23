@@ -4,6 +4,7 @@ import type {
   FlagSets,
   NarrativeNode,
 } from '@/types/narrative';
+import { hasPuzzleInstance } from '../puzzles';
 import {
   getFlagDefinition,
   isNarrativeFlag,
@@ -20,6 +21,8 @@ export type NarrativeDataIssueCode =
   | 'invalid-localized-text'
   | 'empty-choice-options'
   | 'choice-without-unconditional-option'
+  | 'invalid-puzzle-id'
+  | 'unknown-puzzle'
   | 'invalid-condition'
   | 'unknown-flag'
   | 'invalid-flag-value'
@@ -34,6 +37,7 @@ export type NarrativeDataIssue = {
   code: NarrativeDataIssueCode;
   nodeId?: string;
   flag?: string;
+  puzzleId?: string;
   field?: string;
 };
 
@@ -264,6 +268,15 @@ function validateChapterNode(node: NarrativeNode, ctx: ValidationContext): void 
     }
 
     case 'puzzle': {
+      if (!isNonEmptyString(node.puzzleId)) {
+        ctx.issues.push({ code: 'invalid-puzzle-id', nodeId: node.id, field: 'puzzleId' });
+      } else if (!hasPuzzleInstance(node.puzzleId)) {
+        ctx.issues.push({
+          code: 'unknown-puzzle',
+          nodeId: node.id,
+          puzzleId: node.puzzleId,
+        });
+      }
       validateLocalizedText(ctx, node.id, 'prompt', node.prompt);
       validateLocalizedText(ctx, node.id, 'instructions', node.instructions);
       validateLocalizedText(ctx, node.id, 'hint', node.hint);

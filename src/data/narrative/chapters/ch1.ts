@@ -15,17 +15,25 @@ export const ch1: NarrativeNode[] = [
     next: 'ch1.2',
   },
   {
-    kind: 'dialogue',
+    kind: 'puzzle',
     id: 'ch1.2',
     chapter: 'ch1',
-    speaker: 'reno',
-    lines: [
-      {
-        es: 'La señal que captaste era mía. Este relay llevaba años muerto.',
-        en: "That signal you caught was mine. This relay's been dead for years.",
-      },
-    ],
-    next: 'ch1.3',
+    puzzleId: 'circuit-1',
+    prompt: {
+      es: 'La señal que captaste era mía. Este relay llevaba años muerto.',
+      en: "That signal you caught was mine. This relay's been dead for years.",
+    },
+    instructions: {
+      es: 'Conecta los circuitos desde la entrada hasta la salida.',
+      en: 'Connect the circuits from the input to the output.',
+    },
+    hint: {
+      es: 'Evita las celdas cortadas: el camino válido baja por la columna derecha.',
+      en: 'Avoid cut cells: the valid path goes down the right column.',
+    },
+    onSuccess: { next: 'ch1.3' },
+    onMistake: { sets: { alert_raised: true } },
+    onSkip: { sets: { time_lost: true }, next: 'ch1.3' },
   },
   {
     kind: 'dialogue',

@@ -414,6 +414,26 @@ describe('validateChapterNodes and validateEndingNodes', () => {
     ]);
   });
 
+  it('reports invalid and unknown puzzle references', () => {
+    const missing = createValidChapter();
+    const missingPuzzle = getChapterNode(missing, 'ch1.3');
+    if (missingPuzzle.kind === 'puzzle') {
+      missingPuzzle.puzzleId = 'missing-puzzle';
+    }
+    expect(validateChapterNodes(missing)).toEqual([
+      { code: 'unknown-puzzle', nodeId: 'ch1.3', puzzleId: 'missing-puzzle' },
+    ]);
+
+    const blank = createValidChapter();
+    const blankPuzzle = getChapterNode(blank, 'ch1.3');
+    if (blankPuzzle.kind === 'puzzle') {
+      blankPuzzle.puzzleId = '   ';
+    }
+    expect(validateChapterNodes(blank)).toEqual([
+      { code: 'invalid-puzzle-id', nodeId: 'ch1.3', field: 'puzzleId' },
+    ]);
+  });
+
   it('requires non-empty conditions on endings', () => {
     const endings = createValidEndings();
     delete endings[0].conditions;

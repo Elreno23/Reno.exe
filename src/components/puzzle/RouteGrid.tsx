@@ -12,9 +12,15 @@ type RouteGridProps = {
   cells: PuzzleCellViewModel[];
   columns: number;
   language?: Language;
+  onSelect?: (cellId: string) => void;
 };
 
-export function RouteGrid({ cells, columns, language = 'es' }: RouteGridProps) {
+export function RouteGrid({
+  cells,
+  columns,
+  language = 'es',
+  onSelect,
+}: RouteGridProps) {
   return (
     <div
       className={styles.board}
@@ -23,7 +29,15 @@ export function RouteGrid({ cells, columns, language = 'es' }: RouteGridProps) {
       style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
     >
       {cells.map((cell) => (
-        <PuzzleCell key={cell.id} cell={cell} language={language} />
+        <PuzzleCell
+          key={cell.id}
+          cell={cell}
+          language={language}
+          onActivate={
+            onSelect && cell.interactive !== false ? () => onSelect(cell.id) : undefined
+          }
+          pressed={cell.pressed}
+        />
       ))}
     </div>
   );

@@ -2,6 +2,7 @@
 
 import type { Language } from '@/types/content';
 import { useNarrative } from '@/state/NarrativeContext';
+import { PuzzleStage } from '../puzzle/PuzzleStage';
 import { Terminal } from '../terminal/Terminal';
 import { buildTerminalView, resolveNarrativeAction } from './narrative-view';
 
@@ -24,6 +25,17 @@ export function StoryTerminal({ language = 'es' }: StoryTerminalProps) {
       actions={view.actions}
       language={language}
       onSelect={handleSelect}
-    />
+    >
+      {currentNode.kind === 'puzzle' ? (
+        <PuzzleStage
+          key={currentNode.id}
+          node={currentNode}
+          language={language}
+          onSolved={() => dispatch({ type: 'PUZZLE_SUCCEEDED' })}
+          onMistake={() => dispatch({ type: 'PUZZLE_MISTAKE' })}
+          onSkip={() => dispatch({ type: 'PUZZLE_SKIPPED' })}
+        />
+      ) : null}
+    </Terminal>
   );
 }
