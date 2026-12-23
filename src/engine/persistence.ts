@@ -13,22 +13,50 @@ function getStorage(): StorageLike | undefined {
   }
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function isNonEmptyStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every(isNonEmptyString);
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function isFlagValue(value: unknown): boolean {
+  return typeof value === 'boolean' || typeof value === 'string' || isFiniteNumber(value);
+}
+
+function isHistoryEntry(value: unknown): boolean {
+  if (!isRecord(value)) return false;
+  return (
+    isNonEmptyString(value.nodeId) &&
+    (value.chosenLabel === undefined || typeof value.chosenLabel === 'string') &&
+    isFiniteNumber(value.at)
+  );
+}
+
 function isValidNarrativeState(value: unknown): value is NarrativeState {
-  if (typeof value !== 'object' || value === null) return false;
-  const state = value as Record<string, unknown>;
+  if (!isRecord(value)) return false;
 
   return (
-    typeof state.version === 'number' &&
-    typeof state.currentNodeId === 'string' &&
-    typeof state.chapter === 'string' &&
-    typeof state.flags === 'object' &&
-    state.flags !== null &&
-    !Array.isArray(state.flags) &&
-    Array.isArray(state.visitedNodeIds) &&
-    Array.isArray(state.history) &&
-    Array.isArray(state.unlockedEndings) &&
-    typeof state.completed === 'boolean' &&
-    (state.reachedEndingId === undefined || typeof state.reachedEndingId === 'string')
+    value.version === NARRATIVE_STATE_VERSION &&
+    isNonEmptyString(value.currentNodeId) &&
+    typeof value.chapter === 'string' &&
+    isRecord(value.flags) &&
+    Object.values(value.flags).every(isFlagValue) &&
+    isNonEmptyStringArray(value.visitedNodeIds) &&
+    Array.isArray(value.history) &&
+    value.history.every(isHistoryEntry) &&
+    isNonEmptyStringArray(value.unlockedEndings) &&
+    typeof value.completed === 'boolean' &&
+    (value.reachedEndingId === undefined || isNonEmptyString(value.reachedEndingId))
   );
 }
 
@@ -54,7 +82,6 @@ export function loadNarrativeState(
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
     if (!isValidNarrativeState(parsed)) return null;
-    if (parsed.version !== NARRATIVE_STATE_VERSION) return null;
     return parsed;
   } catch {
     return null;

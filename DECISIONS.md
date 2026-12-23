@@ -25,6 +25,8 @@ Registro de decisiones arquitectónicas y estratégicas. Estados: `PROPOSED` / `
 | D-018 | Tratamiento cromático de cinemáticas: color original con corrección controlada; identidad de facción mediante elementos de interfaz (verde Resistencia / rojo SKYNET); duotono reservado a vigilancia, archivos recuperados y material de interfaz con justificación narrativa; sin filtros globales que alteren a Reno | APPROVED | Aprobada 2026-12-21 junto con D-013 |
 | D-019 | Configurar Vitest + Testing Library antes de desarrollar el motor narrativo (Fase 3) | APPROVED | Decisión del propietario 2026-12-22; habilita tests de grafo/motor/puzzles (D-005) |
 | D-020 | Idioma global (estado + selector, FR-20/FR-21) se implementa en Fase 3; el hook typewriter debe robustecerse (M9) antes del selector. Primitiva compartida de cabecera (M10) pospuesta salvo que bloquee desarrollo | APPROVED | Decisión del propietario 2026-12-22 |
+| D-021 | Evaluación de finales: `EndingNode.conditions` (AND, `Condition` existente), prioridad fija `ALLY > MARTYR > EXTRACTED > GHOST` (orden del array en `src/data/narrative/endings.ts`), `MARTYR` = solo `reno_sacrificed`, destino reservado `ending:resolve` en el último nodo de `ch5`, fail-fast si ningún final coincide; flags de puzzle excluidos de toda condición | APPROVED | Aprobación humana 2026-12-23 (puntos 1–4 de la auditoría 3.7). Implementado y verificado en 3.7 (2026-12-23) |
+| D-022 | Validación de consistencia y transiciones (3.8): infraestructura de validación de grafo/datos independiente de capítulos futuros; toda elección con al menos una opción incondicional; `alert_raised`/`damage_taken`/`time_lost` exentos de «cada flag establecido condiciona algo» y prohibidos en condiciones de final; `src/data/narrative/flags.ts` como catálogo fuente de verdad de tipos/rangos/clasificación sin que el motor lo importe; validación de IDs/localización/condiciones/valores y endurecimiento estructural de `persistence.ts` sin rediseñar persistencia ni añadir dependencias | APPROVED | Aprobación humana 2026-12-23 (puntos 1–5 de la auditoría 3.8). Implementado y verificado en 3.8 (2026-12-23). Deuda: validación estricta del grafo real y cierre de flags hasta completar `ch2`–`ch5` |
 
 ## Approval gate
 
@@ -46,3 +48,5 @@ Registro de decisiones arquitectónicas y estratégicas. Estados: `PROPOSED` / `
 - `NARRATIVE.md`: origen de D-009, D-010.
 - Propuesta de interacciones y replanteamiento narrativo (conversación, 2026-12-21): origen de D-009 (estructura), D-014, D-016, D-017.
 - Revisión del gate 0.8 (conversación, 2026-12-21): origen de D-018 y enmiendas de D-013.
+- Auditoría de finales múltiples (tarea 3.7, conversación 2026-12-23): origen de D-021.
+- Auditoría de consistencia narrativa y transiciones (tarea 3.8, conversación 2026-12-23): origen de D-022.

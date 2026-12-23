@@ -2,7 +2,7 @@
 
 ## 1. Status
 
-**Estado:** estructura narrativa APROBADA (D-009, en cuanto a estructura); identidad de Reno APROBADA (D-010); tratamiento de SKYNET APROBADO (D-010b). Los diálogos, escenas, decisiones y condiciones de los finales siguen siendo revisables y requieren validación durante la redacción del guion (Fase 3).
+**Estado:** estructura narrativa APROBADA (D-009, en cuanto a estructura); identidad de Reno APROBADA (D-010); tratamiento de SKYNET APROBADO (D-010b); condiciones de finales y orden de resolución APROBADOS (D-021, 2026-12-23); reglas de validación de consistencia APROBADAS (D-022, 2026-12-23). Los diálogos, escenas y decisiones siguen siendo revisables y requieren validación durante la redacción del guion (Fase 3).
 
 ## 2. Premise
 
@@ -73,11 +73,10 @@ Ritmo objetivo: cada capítulo abre con 1 escena cinematográfica y alterna 2–
 | Flag | Tipo | Se establece | Condiciona |
 |---|---|---|---|
 | `identity_honest` | boolean | ch1 elección de presentación | Confianza de Reno (ch2–ch4) |
-| `trust_level` | number 0–2 | ch2–ch3 | Opciones de la última decisión (ch4), finales `ALLY`/`MARTYR` |
+| `trust_level` | number 0–2 | ch2–ch3 | Opciones de la última decisión (ch4), final `ALLY` |
 | `risk_taken` | boolean | ch2 ruta rápida | Consecuencias inmediatas en ch3 |
 | `data_recovered` | boolean | ch3 | Final posible `EXTRACTED` |
 | `reno_down` | boolean | ch3 si se arriesga todo | Epílogo, final `EXTRACTED` |
-| `visitor_in_control` | boolean | ch4 | Final `MARTYR` |
 | `mutual_survival` | boolean | ch4 | Final `ALLY` |
 | `reno_sacrificed` | boolean | ch4 | Final `MARTYR` |
 | `extraction_failed` | boolean | ch4 | Final `GHOST` |
@@ -89,14 +88,21 @@ Regla general: los flags se definen aquí primero y solo se crean en datos si es
 
 ## 6. Endings (4 — condiciones revisables)
 
-| Ending | Condición principal | Tono | Medio |
-|---|---|---|---|
-| `ALLY` | `mutual_survival` + `trust_level ≥ 2` | El visitante se convierte en el segundo desarrollador de la resistencia. Apertura al portafolio | Vídeo corto [V6a] |
-| `EXTRACTED` | `data_recovered` + `reno_down` | Los datos sobreviven; Reno desaparece en la evacuación. Melancólico, con legado | Vídeo corto [V6b] |
-| `MARTYR` | `reno_sacrificed` | Reno cubre la retirada del visitante. Sacrificio. El portafolio queda como testamento | Vídeo corto [V6c] |
-| `GHOST` | `extraction_failed` + `skynet_aware` | SKYNET gana el nodo, pero no rastrea al visitante. Final ambiguo/sombra | Ilustración [V6d] |
+| Ending | ID | Condición (se cumplen todas) | Tono | Medio |
+|---|---|---|---|---|
+| `ALLY` | `end-ally` | `mutual_survival` = `true` + `trust_level` ≥ 2 (rango 0–2 → `equals: 2`) | El visitante se convierte en el segundo desarrollador de la resistencia. Apertura al portafolio | Vídeo corto [V6a] |
+| `MARTYR` | `end-martyr` | `reno_sacrificed` = `true` | Reno cubre la retirada del visitante. Sacrificio. El portafolio queda como testamento | Vídeo corto [V6c] |
+| `EXTRACTED` | `end-extracted` | `data_recovered` = `true` + `reno_down` = `true` | Los datos sobreviven; Reno desaparece en la evacuación. Melancólico, con legado | Vídeo corto [V6b] |
+| `GHOST` | `end-ghost` | `extraction_failed` = `true` + `skynet_aware` = `true` | SKYNET gana el nodo, pero no rastrea al visitante. Final ambiguo/sombra | Ilustración [V6d] |
 
-Todos los finales desbloquean la sección portafolio completa (FR-15: accesible de todos modos).
+**Resolución de finales (D-021, aprobada 2026-12-23):**
+- Se evalúan una sola vez, al salir del último nodo de `ch5` hacia el destino reservado `ending:resolve`, con todos los flags acumulados (incluidos `onEnter`/elección de la transición).
+- Prioridad fija (primera coincidencia): `ALLY` (`end-ally`) > `MARTYR` (`end-martyr`) > `EXTRACTED` (`end-extracted`) > `GHOST` (`end-ghost`). El orden se define por el orden del array en `src/data/narrative/endings.ts`.
+- `MARTYR` depende solo de `reno_sacrificed`.
+- Si ninguna condición coincide: error de datos (fail-fast); el test de cobertura de caminos (3.8) debe garantizar que todo camino a resolución tiene final.
+- Los flags de puzzle (`alert_raised`, `damage_taken`, `time_lost`) no intervienen en ninguna condición.
+
+Todos los finales desbloquean la sección portafolio completa (FR-15: accesible de todos modos). Los textos de los nodos `ending` en datos son provisionales hasta la validación del guion (§9.2).
 
 ## 7. Sample (tono y ritmo de referencia; nodos provisionales, revisables)
 
@@ -121,14 +127,20 @@ RENO    > Vaya. Respondes rápido. Eso me gusta. Y me da igual de mala espina.
 ## 8. Data authoring rules
 
 1. Un archivo por capítulo en `src/data/narrative/chapters/` (`ch1.ts` … `ch5.ts`), exportando `NarrativeNode[]`.
-2. Los IDs de nodo siguen el patrón `ch<N>.<seq>`; los finales, `end-<name>`.
-3. Todo `next`/`conditions` referencian nodos que existen (verificado por test de grafo).
-4. Cada flag aparece en la tabla §5; cualquier flag nuevo exige actualizar este documento primero.
+2. Los IDs de nodo siguen el patrón `ch<N>.<seq>`; los finales canónicos son `end-ally`, `end-martyr`, `end-extracted`, `end-ghost` (regla general `end-<name>`).
+3. Todo `next` referencia un nodo existente y toda `conditions` referencia flags del catálogo §5 (verificado por test de grafo).
+4. Cada flag aparece en la tabla §5 con su tipo y rango válidos; cualquier flag nuevo exige actualizar este documento primero y `src/data/narrative/flags.ts` (catálogo fuente de verdad en código, D-022).
 5. Las líneas de diálogo: máx. ~90 caracteres por línea (ancho de terminal), sin markdown dentro de líneas (el texto es plano).
 6. El contenido narrativo se redacta en español e inglés (D-006, bilingüe): cada `line`, `label`, `prompt` y `epilogue` es un `LocalizedText { es, en }`. La voz del personaje es la misma en ambos idiomas (aplicar las reglas §3 en las dos versiones).
 7. Los puzzles viven en `src/data/puzzles/` (instancia por mecánica) y en nodos `puzzle` de los capítulos. Los errores (`onMistake`) generan consecuencias inmediatas y nunca bloquean; el abandono usa `onSkip`. Sin temporizadores obligatorios (D-016).
 8. Los nodos `cinematic` referencian assets de `public/cinematics/` con `poster`, `fallbackLines` obligatorias y descripción accesible (`alt`) (D-014). La producción de assets requiere D-015.
 9. Los flags de puzzle (`alert_raised`, `damage_taken`, `time_lost`) no condicionan finales (verificado por test de grafo).
+10. Los finales viven en `src/data/narrative/endings.ts` como `EndingNode[]` con `conditions` no vacías; el orden del array define la prioridad de resolución (D-021). El último nodo de `ch5` usa `next: 'ending:resolve'` (`ENDING_DISPATCH_TARGET` del motor) para delegar en el resolver; ningún otro nodo usa ese destino. La resolución solo se aplica a ese destino reservado: un `next` directo a un `end-*` entra en ese final sin evaluar condiciones.
+11. Si el resolver no encuentra final (fail-fast), el reducer lanza `No ending conditions matched the current flags`; los tests de grafo (3.8) deben verificar que todo camino a la resolución tiene al menos un final alcanzable.
+12. Cada nodo `choice` incluye al menos una opción sin `conditions` (o con `conditions: []`); las opciones condicionadas nunca son la única salida (D-022).
+13. Validación de datos (`src/data/narrative/validation.ts`, 3.8): IDs `ch<N>.<seq>` / `end-<slug>` únicos, coherencia `chapter` (`ch<N>`), textos ES/EN no vacíos en todos los campos visibles, condiciones bien formadas, flags conocidos con valores válidos, finales con `conditions` no vacías, flags de consecuencia de puzzle fuera de condiciones de final y cuatro finales canónicos presentes. El cierre de flags narrativos es bidireccional: todo flag narrativo establecido aparece en alguna condición y todo flag condicionado se establece en algún nodo; los flags de consecuencia de puzzle quedan exentos de la primera regla. `checkFlagClosure` puede desactivarse solo mientras el guion esté incompleto.
+14. Validación de grafo (`src/engine/graph-validation.ts`, 3.8): sin entradas ausentes, destinos colgantes, nodos inalcanzables o sin camino a un final, ciclos, opciones vacías, elecciones sin opción incondicional, finales sin condiciones ni flags prohibidos. El destino reservado `ending:resolve` debe aparecer exactamente una vez desde un nodo `dialogue`/`scene`/`cinematic` de `ch5` (D-021/D-022).
+15. Deuda conocida hasta completar `ch2`–`ch5`: `ch1` contiene `end-preview` (final provisional) y la validación estricta de `NARRATIVE_GRAPH` queda pendiente; los tests de consistencia solo aceptan esa deuda documentada y desactivan el cierre de flags mientras el guion esté incompleto.
 
 ## 9. Open narrative decisions (requieren aprobación humana)
 
