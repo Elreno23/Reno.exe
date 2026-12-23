@@ -151,6 +151,7 @@ type NarrativeNode =
       onMistake: { sets?: FlagSets }; // reintento + consecuencia inmediata
       onSkip: { sets?: FlagSets; next: NodeId | EndingId } }
   | { kind: 'ending'; id: EndingId;
+      conditions?: Condition[];       // D-021: todas deben cumplirse; prioridad = orden en endings.ts
       title: LocalizedText;
       epilogue: LocalizedText[];
       achievement?: string };
@@ -170,6 +171,8 @@ type PuzzleDefinition<TState, TMove> = {
 Nota D-006: el motor, el estado y la persistencia son agnósticos del idioma; el idioma activo es estado de UI (persistido aparte) y solo afecta a la presentación. Los flags (`identity_honest`, `trust_level`, …) nunca contienen texto localizado.
 
 Nota D-016: el estado transitorio de cada puzzle (posiciones, cables, selección) vive en el sistema local del puzzle, nunca en `NarrativeState`; solo los `sets` de éxito/error/abandono llegan al estado narrativo. Los validadores son puros y testeables sin renderizar UI (D-002/D-005).
+
+Nota D-021: los finales se resuelven una sola vez al salir del último nodo de `ch5`, que apunta al destino reservado `ending:resolve`. El motor evalúa los nodos `ending` con `conditions` en el orden del grafo (orden de `src/data/narrative/endings.ts`, prioridad `ALLY > MARTYR > EXTRACTED > GHOST`) y entra en el primer final que coincide; si ninguno coincide, el reducer falla (fail-fast). Los flags de puzzle no intervienen.
 
 Correcciones respecto a la propuesta inicial:
 

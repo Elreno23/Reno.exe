@@ -79,6 +79,7 @@ export type PuzzleNode = {
 export type EndingNode = {
   kind: 'ending';
   id: EndingId;
+  conditions?: Condition[];
   title: LocalizedText;
   epilogue: LocalizedText[];
   achievement?: string;
