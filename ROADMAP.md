@@ -4,7 +4,7 @@
 
 **Project:** RENO.EXE — THE LAST DEVELOPER
 
-**Current status:** PHASE 2 COMPLETE (A0–A10 implementados y verificados 2026-12-22; QA visual en navegador y contraste AA con CRT → Fase 7); PHASE 3 IN PROGRESS (3.0 configurada; motor 3.1/3.4/3.5/3.6, puente React 3.2/3.3, finales 3.7, validación 3.8, contrato/validadores de puzzles 3.9 e integración de puzzles 3.10 implementados y verificados; pendientes 3.11/3.12)
+**Current status:** PHASE 2 COMPLETE (A0–A10 implementados y verificados 2026-12-22; QA visual en navegador y contraste AA con CRT → Fase 7); PHASE 3 IN PROGRESS (3.0 configurada; motor 3.1/3.4/3.5/3.6, puente React 3.2/3.3, finales 3.7, validación 3.8, contrato/validadores de puzzles 3.9, integración de puzzles 3.10 e integración de cinemáticas 3.11 implementados y verificados; pendiente 3.12)
 
 **Target:** Functional and visually polished MVP.
 
@@ -67,7 +67,7 @@ The objective is to establish the technical, visual and functional foundations b
 - A7 (2.7) implementado y verificado: móvil según `DESIGN_SYSTEM §7` — panel de personaje compacto encima de la terminal (grid areas), cabecera de panel oculta en móvil con `aria-label` de sección, marca/nombre reducidos un paso, padding de frame/zonas/terminal/output/acciones más estrecho, `min-height` del log 200px, acciones apiladas a ancho completo (≥44px), `overflow-wrap` en etiquetas.
 - A8 (2.8, validación de consistencia) ejecutada a nivel de código/SSR: solo tokens de color/tipografía/espaciado (sin hex sueltos fuera de `tokens.css`), Steel restringido a ≥14px/bordes/gráfico, Warning Red solo SKYNET/errores, Rust solo warning, tracking de rótulos unificado a 0.08em, footer con `color-mix` 70% (sin `opacity`), capas/z-index/reduced-motion correctos, todo texto visible localizado. QA visual en navegador real queda para Fase 7.
 - A9 (2.9) implementado y verificado: `PuzzleHost` compartido (título, instrucciones, tablero, feedback `role="status"`, pista colapsable accesible con sugerencia visual, acciones vía `ActionList`) y vistas `CircuitBoard` / `RouteGrid` / `PatternGrid` sobre `PuzzleCell` con estados `idle/active/connected/blocked/error` (color + forma + texto, pulso desactivado con reduced-motion, táctiles 44px). Verificado con ruta de preview temporal prerenderizada y eliminada. La lógica de `PuzzleDefinition`, `onMistake`/`onSkip`, pistas tras 3 errores y focus trap se completó en 3.9/3.10 (D-016).
-- A10 (2.10) implementado y verificado: `CinematicPlayer` — vídeo silenciado con `preload="none"` + `playsInline`, `poster` obligatorio, letterbox 16:9 `object-fit: contain`, caption con scrim, `BUFFERING FEED…` con `role="status"`, fallback (`fallbackLines` vía `OutputLog` + poster) en error de asset, y con `prefers-reduced-motion` poster + fallback sin reproducción; `[SKIP ▸]` aparece tras 1.5s y es operable por teclado. Verificado con ruta de preview temporal prerenderizada y eliminada (muted/preload/poster/caption confirmados en HTML). Cableado con nodos `cinematic` del motor en 3.11.
+- A10 (2.10) implementado y verificado: `CinematicPlayer` — vídeo silenciado con `preload="none"` + `playsInline`, `poster` obligatorio, letterbox 16:9 `object-fit: contain`, caption con scrim, `BUFFERING FEED…` con `role="status"`, fallback (`fallbackLines` vía `OutputLog` + poster) en error de asset, y con `prefers-reduced-motion` poster + fallback sin reproducción; salto tras 1.5s operable por teclado (`[SALTAR ▸]`/`[SKIP ▸]` desde 3.11). Verificado con ruta de preview temporal prerenderizada y eliminada (muted/preload/poster/caption confirmados en HTML). Cableado con nodos `cinematic` del motor en 3.11 (2026-12-24).
 - Pendiente: selector/estado global de idioma (→ 3.12, D-020; antes robustecer typewriter M9). QA visual en navegador real y contraste con CRT activos → Fase 7.
 
 ### Tasks
@@ -89,7 +89,7 @@ The objective is to establish the technical, visual and functional foundations b
 
 # PHASE 3 — NARRATIVE ENGINE
 
-**Status:** IN PROGRESS (motor puro 3.1/3.4/3.5/3.6, puente React 3.2/3.3, contrato/validadores de puzzles 3.9, evaluación de finales 3.7, validación de consistencia/transiciones 3.8 e integración de puzzles 3.10 implementados y verificados)
+**Status:** IN PROGRESS (motor puro 3.1/3.4/3.5/3.6, puente React 3.2/3.3, contrato/validadores de puzzles 3.9, evaluación de finales 3.7, validación de consistencia/transiciones 3.8, integración de puzzles 3.10 e integración de cinemáticas 3.11 implementados y verificados)
 
 **Progress (2026-12-23):**
 - 3.1 implementado y verificado: `src/types/narrative.ts` (`NARRATIVE_STATE_VERSION = 1`, `FlagValue`/`FlagSets`/`Condition`/`NarrativeOption`, unión `NarrativeNode` — dialogue/scene/choice/cinematic/puzzle/ending —, `HistoryEntry`, `NarrativeState`); `Speaker` movido a `src/types/content.ts` (dominio) y re-exportado desde `src/types/ui.ts`.
@@ -119,6 +119,12 @@ The objective is to establish the technical, visual and functional foundations b
   - Integración: `StoryTerminal` monta `PuzzleStage` dentro del marco `Terminal` (línea de prompt + contenido); `Terminal` admite hijos y foco de retorno (`tabIndex={-1}`/`data-story-terminal`); `narrative-view` deja el prompt como línea y delega acciones/steps al host. La pista manual sigue en `<details>`; el visitante conserva el control y no hay temporizadores.
   - Tests nuevos (17): `src/data/puzzles/puzzles.test.ts` (3), `puzzle-view-model.test.ts` (3), `PuzzleHost.test.tsx` (2: focus trap/restore y feedback/pista sugerida), `PuzzleStage.test.tsx` (3: route con error/retry/success, pattern y fallback), `StoryTerminal.puzzle.test.tsx` (4: éxito, 3 errores/pista, retry y skip con foco), +1 validación de `puzzleId`, +1 `PuzzleCell` interactivo. Suite total **25 archivos / 224 tests en verde**; `lint`, `typecheck` y `build` en verde.
   - Deuda técnica: textos del puzzle y nodos provisionales; `route-1`/`pattern-1` aún sin nodos en capítulos; `ch1` conserva `end-preview`; la validación estricta del grafo real sigue bloqueada hasta `ch2`–`ch5`.
+- 3.11 implementado y verificado (integración de nodos `cinematic` — D-014):
+  - `src/components/narrative/{narrative-view.ts,StoryTerminal.tsx}`: `buildTerminalView` delega los nodos `cinematic` (sin líneas ni acciones en el log principal); `buildCinematicFallbackLines` mapea `fallbackLines` a líneas `SYSTEM` con ids estables; `StoryTerminal` monta `CinematicPlayer` con `key={currentNode.id}`, `autoPlay` y `onSkip` → `ADVANCE`. `Terminal` omite `OutputLog` cuando no hay líneas, evitando estado vacío y duplicados de caption/fallback. Sin cambios en el reducer ni autoavance.
+  - `src/components/cinematic/CinematicPlayer.tsx` (+ CSS): un único salto `[SALTAR ▸]`/`[SKIP ▸]` localizado tras 1.5s; temporizador reiniciado al cambiar `media.src` y por `key` entre nodos; botón anclado al borde superior derecho del marco (sin solaparse con `OutputLog` en fallback); `poster` fallido se oculta tras error; reduced-motion sigue mostrando póster + fallback sin montar vídeo; grupo accesible `Cinemática`/`Cinematic`.
+  - `src/data/narrative/validation.ts`: `validateMediaAsset` con `invalid-media-asset` para `media` no objeto y campos `media.kind` (`video`/`image`), `media.src`, `media.poster` y `media.alt` bilingüe.
+  - Tests nuevos (14): `CinematicPlayer.test.tsx` (6: vídeo, imagen, error de vídeo/póster, error de imagen, reduced-motion, labels/reset de timer), `StoryTerminal.cinematic.test.tsx` (6: render sin duplicados, fin de vídeo sin autoavance, salto por teclado tras 1.5s + continuidad/persistencia, fallback por error, reduced-motion, reset entre nodos), `narrative-view.test.ts` (+1 neto) y `validation.test.ts` (+1). Suite total **27 archivos / 238 tests en verde**; `lint`, `typecheck` y `build` en verde.
+  - Deuda técnica: sin nodos `cinematic` en capítulos (`ch1` no se modifica); assets inexistentes (D-015 PROPOSED, `public/cinematics/` solo `.gitkeep`); QA visual/AA con CRT y navegador real → Fase 7; textos provisionales.
 
 ### Tasks
 
@@ -133,7 +139,7 @@ The objective is to establish the technical, visual and functional foundations b
 - [x] 3.8 Test narrative consistency and state transitions. *(`src/engine/graph-validation.ts`, `src/data/narrative/{flags,validation}.ts`, endurecimiento de `src/engine/persistence.ts`, tests de grafo/datos/transiciones/consistencia; 2026-12-23; D-022)*
 - [x] 3.9 Define the shared puzzle contract (`PuzzleDefinition`) and pure validators for the three mechanics (circuit, route, pattern) — D-016. *(`src/types/puzzle.ts` + `src/engine/puzzles/{grid,circuit,route,pattern}.ts`; configs/tests inline; sin integración narrativa ni cambios en componentes; 2026-12-23)*
 - [x] 3.10 Implement `puzzle` nodes with `onMistake` / `onSkip` transitions and contextual hints (auto-suggested after 3 mistakes, visitor keeps control). *(`src/data/puzzles/`, validación de `puzzleId`, `ch1.2` con `circuit-1`, `usePuzzleSession`/`PuzzleSession`/`PuzzleStage`, tableros interactivos, `PuzzleHost` con focus trap y pista sugerida, integración en `StoryTerminal`; 17 tests nuevos; 2026-12-23)*
-- [ ] 3.11 Implement `cinematic` nodes with mandatory fallback text and reduced-motion support — D-014.
+- [x] 3.11 Implement `cinematic` nodes with mandatory fallback text and reduced-motion support — D-014. *(`CinematicPlayer` integrado en `StoryTerminal` con key por nodo, `onSkip` único tras 1.5s, labels localizados, validación `MediaAsset`, tests unitarios/integración; 2026-12-24)*
 - [ ] 3.12 Implement global language state and selector (persisted, FR-20/FR-21). *(D-020; antes: robustecer typewriter M9)*
 
 **Expected result:** A functional branching narrative independent of the visual components.

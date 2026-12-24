@@ -29,7 +29,7 @@ export function Terminal({
       <header className={styles.header}>
         <h2 className={styles.title}>TERMINAL</h2>
       </header>
-      <OutputLog lines={lines} language={language} />
+      {lines.length > 0 ? <OutputLog lines={lines} language={language} /> : null}
       {children ? <div className={styles.content}>{children}</div> : null}
       <ActionList actions={actions} language={language} onSelect={onSelect} />
     </div>

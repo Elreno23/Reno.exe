@@ -1,7 +1,7 @@
 import type { NarrativeAction } from '@/engine/actions';
 import type { SelectableOption } from '@/engine/selectors';
 import type { LocalizedText, Speaker } from '@/types/content';
-import type { NarrativeNode } from '@/types/narrative';
+import type { CinematicNode, NarrativeNode } from '@/types/narrative';
 import type { ActionViewModel, TerminalLineViewModel } from '@/types/ui';
 
 export const ADVANCE_ACTION_ID = 'narrative:advance';
@@ -31,6 +31,12 @@ function toLines(
   }));
 }
 
+export function buildCinematicFallbackLines(
+  node: CinematicNode,
+): TerminalLineViewModel[] {
+  return toLines(node.id, 'system', node.fallbackLines);
+}
+
 function continueAction(): ActionViewModel {
   return { id: ADVANCE_ACTION_ID, label: CONTINUE_LABEL, variant: 'primary' };
 }
@@ -54,13 +60,8 @@ export function buildTerminalView(
 
     case 'cinematic':
       return {
-        lines: [
-          ...(node.caption
-            ? [{ id: `${node.id}:caption`, speaker: 'system' as const, text: node.caption }]
-            : []),
-          ...toLines(node.id, 'system', node.fallbackLines),
-        ],
-        actions: [continueAction()],
+        lines: [],
+        actions: [],
       };
 
     case 'choice':

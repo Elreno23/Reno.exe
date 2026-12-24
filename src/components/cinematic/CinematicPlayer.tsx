@@ -10,6 +10,16 @@ import styles from './CinematicPlayer.module.css';
 
 const SKIP_DELAY_MS = 1500;
 
+const PLAYER_LABEL: LocalizedText = {
+  es: 'Cinemática',
+  en: 'Cinematic',
+};
+
+const SKIP_LABEL: LocalizedText = {
+  es: '[SALTAR ▸]',
+  en: '[SKIP ▸]',
+};
+
 type CinematicPlayerProps = {
   media: MediaAsset;
   fallbackLines: TerminalLineViewModel[];
@@ -29,6 +39,7 @@ export function CinematicPlayer({
 }: CinematicPlayerProps) {
   const reducedMotion = usePrefersReducedMotion();
   const [failed, setFailed] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
   const [buffering, setBuffering] = useState(false);
   const [skipReady, setSkipReady] = useState(false);
   const [prevSrc, setPrevSrc] = useState(media.src);
@@ -36,33 +47,46 @@ export function CinematicPlayer({
   if (prevSrc !== media.src) {
     setPrevSrc(media.src);
     setFailed(false);
+    setPosterFailed(false);
     setBuffering(false);
+    setSkipReady(false);
   }
 
   useEffect(() => {
     const timer = window.setTimeout(() => setSkipReady(true), SKIP_DELAY_MS);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [media.src]);
 
   const handleError = useCallback(() => {
     setFailed(true);
     setBuffering(false);
   }, []);
 
+  const handlePosterError = useCallback(() => {
+    setPosterFailed(true);
+  }, []);
+
   const showFallback = reducedMotion || failed;
 
   return (
-    <div className={styles.cinematic}>
+    <div
+      className={styles.cinematic}
+      role="group"
+      aria-label={PLAYER_LABEL[language]}
+    >
       <div className={styles.mediaWrap}>
         {showFallback ? (
-          <Image
-            className={styles.media}
-            src={media.poster}
-            alt={media.alt[language]}
-            fill
-            sizes="100vw"
-            unoptimized
-          />
+          !posterFailed ? (
+            <Image
+              className={styles.media}
+              src={media.poster}
+              alt={media.alt[language]}
+              fill
+              sizes="100vw"
+              unoptimized
+              onError={handlePosterError}
+            />
+          ) : null
         ) : media.kind === 'video' ? (
           <video
             className={styles.media}
@@ -101,7 +125,7 @@ export function CinematicPlayer({
       {showFallback && <OutputLog lines={fallbackLines} language={language} />}
       {onSkip && skipReady && (
         <button type="button" className={styles.skip} onClick={onSkip}>
-          [SKIP ▸]
+          {SKIP_LABEL[language]}
         </button>
       )}
     </div>

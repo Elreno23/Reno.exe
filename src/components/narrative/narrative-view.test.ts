@@ -5,6 +5,7 @@ import {
   ADVANCE_ACTION_ID,
   CHOICE_ACTION_PREFIX,
   PUZZLE_SKIP_ACTION_ID,
+  buildCinematicFallbackLines,
   buildTerminalView,
   resolveNarrativeAction,
 } from './narrative-view';
@@ -87,7 +88,7 @@ describe('buildTerminalView', () => {
     expect(view.actions.every((action) => action.variant === 'primary')).toBe(true);
   });
 
-  it('renders cinematic captions and fallback lines with an advance action', () => {
+  it('delegates cinematic rendering to CinematicPlayer without terminal lines or actions', () => {
     const node: NarrativeNode = {
       kind: 'cinematic',
       id: 'ch1.1',
@@ -105,11 +106,28 @@ describe('buildTerminalView', () => {
 
     const view = buildTerminalView(node, []);
 
-    expect(view.lines).toEqual([
-      { id: 'ch1.1:caption', speaker: 'system', text: t('Señal detectada') },
+    expect(view).toEqual({ lines: [], actions: [] });
+  });
+
+  it('builds cinematic fallback lines as system output with stable ids', () => {
+    const node: NarrativeNode = {
+      kind: 'cinematic',
+      id: 'ch1.1',
+      chapter: 'ch1',
+      media: {
+        kind: 'video',
+        src: '/cinematics/v1.mp4',
+        poster: '/cinematics/v1.svg',
+        alt: t('Ruinas nocturnas'),
+      },
+      fallbackLines: [t('Sin señal de vídeo.'), t('La transmisión se perdió.')],
+      next: 'ch1.2',
+    };
+
+    expect(buildCinematicFallbackLines(node)).toEqual([
       { id: 'ch1.1:line:0', speaker: 'system', text: t('Sin señal de vídeo.') },
+      { id: 'ch1.1:line:1', speaker: 'system', text: t('La transmisión se perdió.') },
     ]);
-    expect(view.actions.map((action) => action.id)).toEqual([ADVANCE_ACTION_ID]);
   });
 
   it('renders puzzle prompts without terminal actions because PuzzleHost owns interactions', () => {

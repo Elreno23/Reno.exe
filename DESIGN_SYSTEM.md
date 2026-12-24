@@ -130,7 +130,7 @@ Regla: ninguna animación supera `--motion-slow` (320ms), salvo el typewriter, q
 - `poster` estático obligatorio (fallback visual + carga diferida, `preload="none"`).
 - Caption/subtítulo superpuesto con la tipografía mono de terminal, opcional por nodo; sobre vídeo claro, scrim oscuro para garantizar AA.
 - Estado de carga con texto estilo terminal (`BUFFERING FEED…`), nunca spinner genérico.
-- Silenciado por defecto; control de salto por teclado visible tras ~1.5s (`[SKIP ▸]`); el motor nunca avanza automáticamente.
+- Silenciado por defecto; control de salto por teclado visible tras ~1.5s (`[SALTAR ▸]` / `[SKIP ▸]` según idioma); el motor nunca avanza automáticamente.
 - Con `prefers-reduced-motion`: se muestra `poster` + `fallbackLines`, sin reproducción.
 - Producción de assets pendiente de D-015: el diseño debe funcionar por completo con fallbacks textuales.
 

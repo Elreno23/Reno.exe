@@ -299,6 +299,36 @@ describe('validateChapterNodes and validateEndingNodes', () => {
     });
   });
 
+  it('reports malformed media assets in cinematic nodes', () => {
+    const chapters = createValidChapter();
+    const cinematic = getChapterNode(chapters, 'ch1.5');
+    if (cinematic.kind === 'cinematic') {
+      cinematic.media = {
+        kind: 'gif' as MediaAsset['kind'],
+        src: '   ',
+        poster: '',
+        alt: { es: '', en: 'Escena' },
+      };
+    }
+
+    expect(validateChapterNodes(chapters)).toEqual([
+      { code: 'invalid-media-asset', nodeId: 'ch1.5', field: 'media.kind' },
+      { code: 'invalid-media-asset', nodeId: 'ch1.5', field: 'media.src' },
+      { code: 'invalid-media-asset', nodeId: 'ch1.5', field: 'media.poster' },
+      { code: 'invalid-media-asset', nodeId: 'ch1.5', field: 'media.alt' },
+    ]);
+
+    const missing = createValidChapter();
+    const missingCinematic = getChapterNode(missing, 'ch1.5');
+    if (missingCinematic.kind === 'cinematic') {
+      missingCinematic.media = null as unknown as MediaAsset;
+    }
+
+    expect(validateChapterNodes(missing)).toEqual([
+      { code: 'invalid-media-asset', nodeId: 'ch1.5', field: 'media' },
+    ]);
+  });
+
   it('reports empty choice options separately from missing unconditional options', () => {
     const chapters = createValidChapter();
     const choice = getChapterNode(chapters, 'ch1.2');

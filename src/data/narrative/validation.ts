@@ -19,6 +19,7 @@ export type NarrativeDataIssueCode =
   | 'chapter-mismatch'
   | 'ending-in-chapters'
   | 'invalid-localized-text'
+  | 'invalid-media-asset'
   | 'empty-choice-options'
   | 'choice-without-unconditional-option'
   | 'invalid-puzzle-id'
@@ -124,6 +125,30 @@ function validateLocalizedList(
       });
     }
   });
+}
+
+function validateMediaAsset(
+  ctx: ValidationContext,
+  nodeId: string,
+  value: unknown,
+): void {
+  if (!isRecord(value)) {
+    ctx.issues.push({ code: 'invalid-media-asset', nodeId, field: 'media' });
+    return;
+  }
+
+  if (value.kind !== 'video' && value.kind !== 'image') {
+    ctx.issues.push({ code: 'invalid-media-asset', nodeId, field: 'media.kind' });
+  }
+  if (!isNonEmptyString(value.src)) {
+    ctx.issues.push({ code: 'invalid-media-asset', nodeId, field: 'media.src' });
+  }
+  if (!isNonEmptyString(value.poster)) {
+    ctx.issues.push({ code: 'invalid-media-asset', nodeId, field: 'media.poster' });
+  }
+  if (!isLocalizedText(value.alt)) {
+    ctx.issues.push({ code: 'invalid-media-asset', nodeId, field: 'media.alt' });
+  }
 }
 
 function validateConditions(
@@ -259,6 +284,7 @@ function validateChapterNode(node: NarrativeNode, ctx: ValidationContext): void 
     }
 
     case 'cinematic': {
+      validateMediaAsset(ctx, node.id, node.media);
       if (node.caption !== undefined) {
         validateLocalizedText(ctx, node.id, 'caption', node.caption);
       }
